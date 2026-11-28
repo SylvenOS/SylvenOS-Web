@@ -60,9 +60,9 @@ export default function CommunityOverview({ stats }: CommunityOverviewProps) {
   // Honest metric assessment logic processing live real-world constants
   const metrics = [
     {
-      label: "Total Contributors",
-      value: totalContributors > 0 ? totalContributors.toString() : "0 Contributors",
-      subtext: totalContributors > 0 ? "Engineers securely onboarded to the main GitHub organization matrix." : "Be the first contributor.",
+      label: "Total Members",
+      value: totalContributors > 0 ? totalContributors.toString() : "0 Members",
+      subtext: totalContributors > 0 ? "Engineers securely onboarded to the main GitHub organization matrix." : "Be the first member.",
       color: "var(--info)",
       tag: "CORE_METRIC // 01",
     },

@@ -1,10 +1,13 @@
-import { getGithubStats } from "@/lib/github";
+import { getAllProjects, getGithubStats } from "@/lib/github";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { HeroMetrics, ProfileCard } from "./hero/index";
 
 export default async function Hero() {
   // Fetch data on the server
-  const stats = await getGithubStats();
+  const [stats, projects] = await Promise.all([
+    getGithubStats(),
+    getAllProjects("sylvenos"),
+  ]);
 
   return (
     <section
@@ -47,7 +50,11 @@ export default async function Hero() {
       </div>
 
       {/* Bottom Section: server data */}
-      <HeroMetrics repos={stats.repos} contributors={stats.contributors} />
+      <HeroMetrics
+        projects={projects.length}
+        repos={stats.repos}
+        contributors={stats.contributors}
+      />
     </section>
   );
 }

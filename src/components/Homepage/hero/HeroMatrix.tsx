@@ -19,9 +19,11 @@ function Stat({ value, label }: StatProps) {
 }
 
 export function HeroMetrics({
+  projects,
   repos,
   contributors,
 }: {
+  projects: number;
   repos: number;
   contributors: number;
 }) {
@@ -31,8 +33,8 @@ export function HeroMetrics({
         aria-label="Sylven OS at a glance"
         className="grid grid-cols-2 gap-x-8 gap-y-10 text-center md:grid-cols-5"
       >
-        <Stat value={1} label="Projects" />
-        <Stat value={contributors} label="Contributors" />
+        <Stat value={projects} label="Projects" />
+        <Stat value={contributors} label="Members" />
         <Stat value={repos} label="Repositories" />
         <Stat value={10} label="Technologies" />
 

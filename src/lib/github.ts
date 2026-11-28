@@ -182,7 +182,6 @@ async function fetchEcosystemStatsRaw(orgName: string) {
     return {
       repositories: repos.length,
       contributors: uniqueContributors.size,
-      projects: repos.length > 0 ? 1 : 0,
     };
   } catch (error) {
     console.error("Failed to aggregate GitHub telemetry:", error);
@@ -361,7 +360,7 @@ export async function getEcosystemStats(orgName: string = DEFAULT_ORG_NAME) {
     () => fetchEcosystemStatsRaw(orgName),
     ["ecosystem-stats-v1", orgName],
     { revalidate: ONE_HOUR, tags: ["github-telemetry", `org-${orgName}`] },
-    { repositories: 1, contributors: 0, projects: 1 }
+    { repositories: 1, contributors: 0 }
   );
 }
 

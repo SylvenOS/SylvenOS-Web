@@ -61,11 +61,7 @@
       "status": "Active",
       "difficulty": "Intermediate",
       "techStack": [
-        "Developer-portfolio",
-        "Github-profile-readme",
-        "Github-readme-generator",
-        "Gitstats-api",
-        "Open-source"
+        "TypeScript"
       ],
       "language": "TypeScript",
       "stars": 1,
@@ -73,7 +69,7 @@
       "openIssuesCount": 0,
       "license": "MIT",
       "createdAt": "2026-09-27T19:10:09Z",
-      "updatedAt": "2026-11-12T08:47:17Z",
+      "updatedAt": "2026-11-16T05:37:41Z",
       "repoUrl": "https://github.com/SylvenOS/Github-Studio",
       "docsUrl": "https://githubstudio.sylvenos.com",
       "liveUrl": "https://githubstudio.sylvenos.com/",
@@ -113,13 +109,9 @@
       "status": "Active",
       "difficulty": "Intermediate",
       "techStack": [
-        "Developer-portfolio",
-        "Github-profile-readme",
-        "Github-readme-generator",
-        "Gitstats-api",
-        "Open-source"
+        "TypeScript"
       ],
-      "lastUpdated": "Nov 12, 2026",
+      "lastUpdated": "Nov 16, 2026",
       "openIssues": 0,
       "repoUrl": "https://github.com/SylvenOS/Github-Studio",
       "docsUrl": "https://githubstudio.sylvenos.com",
@@ -334,16 +326,16 @@
       "id": 146006585,
       "avatar_url": "https://avatars.githubusercontent.com/u/146006585?v=4",
       "html_url": "https://github.com/akshaykurve",
-      "totalContributions": 115,
+      "totalContributions": 119,
       "rank": 1,
       "repoBreakdown": [
         {
           "repoName": "SylvenOS-Web",
-          "contributions": 58
+          "contributions": 61
         },
         {
           "repoName": "Github-Studio",
-          "contributions": 43
+          "contributions": 44
         },
         {
           "repoName": ".github",
@@ -363,6 +355,38 @@
         }
       ],
       "recentActivity": [
+        {
+          "id": "094fd04a2a94ca790c795dd7ee8fd68a925d3108",
+          "repoName": "Github-Studio",
+          "type": "Commit",
+          "title": "Update CONTRIBUTING.md and enhance CI with pnpm configuration (#14)",
+          "timestamp": "Nov 25, 2026",
+          "url": "https://github.com/SylvenOS/Github-Studio/commit/094fd04a2a94ca790c795dd7ee8fd68a925d3108"
+        },
+        {
+          "id": "e310d68d75d3dd5df684227a2853ff756c01c577",
+          "repoName": "SylvenOS-Web",
+          "type": "Commit",
+          "title": "feat : update wrangler observability (#24)",
+          "timestamp": "Nov 16, 2026",
+          "url": "https://github.com/SylvenOS/SylvenOS-Web/commit/e310d68d75d3dd5df684227a2853ff756c01c577"
+        },
+        {
+          "id": "e8ce631a4d9cb6610027d24d4959865ebd76bd99",
+          "repoName": "SylvenOS-Web",
+          "type": "Commit",
+          "title": "Enhance SEO, accessibility, and UI components for projects (#23)",
+          "timestamp": "Nov 16, 2026",
+          "url": "https://github.com/SylvenOS/SylvenOS-Web/commit/e8ce631a4d9cb6610027d24d4959865ebd76bd99"
+        },
+        {
+          "id": "75b3fa28f309147b6d8a7b140d0dbebe6aa38bee",
+          "repoName": "SylvenOS-Web",
+          "type": "Commit",
+          "title": "Enhance SEO, accessibility, and UI components for projects (#22)",
+          "timestamp": "Nov 16, 2026",
+          "url": "https://github.com/SylvenOS/SylvenOS-Web/commit/75b3fa28f309147b6d8a7b140d0dbebe6aa38bee"
+        },
         {
           "id": "61794378f366545e63f60664e90b0517138c5a94",
           "repoName": "SylvenOS-Web",
@@ -450,38 +474,6 @@
           "title": "refactor: rename ProfileFoundry to GithubStudio across the application",
           "timestamp": "Nov 8, 2026",
           "url": "https://github.com/SylvenOS/Github-Studio/commit/8c34a8615ba15ffbdc6b0bfb69d7a5fb94f1b59c"
-        },
-        {
-          "id": "3d46c1ecf574f68c42eb2eb020222a24bdf70fe1",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "fix: update README links to point to the live ProfileFoundry site",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/3d46c1ecf574f68c42eb2eb020222a24bdf70fe1"
-        },
-        {
-          "id": "d5eebedf8c408ff8e5e81b7aabb6c232e5ad1cfc",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "feat: v1.0.0 release",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/d5eebedf8c408ff8e5e81b7aabb6c232e5ad1cfc"
-        },
-        {
-          "id": "7850b5285380c7478e41e59a2d167cd383586973",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "refactor: update tests to target the /app route instead of root",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/7850b5285380c7478e41e59a2d167cd383586973"
-        },
-        {
-          "id": "d1552c80aecc2d6673a436037083384c24aff1ea",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "feat: enhance documentation with tech stack details and system overview",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/d1552c80aecc2d6673a436037083384c24aff1ea"
         }
       ]
     },
@@ -668,16 +660,16 @@
       "id": 146006585,
       "avatar_url": "https://avatars.githubusercontent.com/u/146006585?v=4",
       "html_url": "https://github.com/akshaykurve",
-      "totalContributions": 115,
+      "totalContributions": 119,
       "rank": 1,
       "repoBreakdown": [
         {
           "repoName": "SylvenOS-Web",
-          "contributions": 58
+          "contributions": 61
         },
         {
           "repoName": "Github-Studio",
-          "contributions": 43
+          "contributions": 44
         },
         {
           "repoName": ".github",
@@ -697,6 +689,38 @@
         }
       ],
       "recentActivity": [
+        {
+          "id": "094fd04a2a94ca790c795dd7ee8fd68a925d3108",
+          "repoName": "Github-Studio",
+          "type": "Commit",
+          "title": "Update CONTRIBUTING.md and enhance CI with pnpm configuration (#14)",
+          "timestamp": "Nov 25, 2026",
+          "url": "https://github.com/SylvenOS/Github-Studio/commit/094fd04a2a94ca790c795dd7ee8fd68a925d3108"
+        },
+        {
+          "id": "e310d68d75d3dd5df684227a2853ff756c01c577",
+          "repoName": "SylvenOS-Web",
+          "type": "Commit",
+          "title": "feat : update wrangler observability (#24)",
+          "timestamp": "Nov 16, 2026",
+          "url": "https://github.com/SylvenOS/SylvenOS-Web/commit/e310d68d75d3dd5df684227a2853ff756c01c577"
+        },
+        {
+          "id": "e8ce631a4d9cb6610027d24d4959865ebd76bd99",
+          "repoName": "SylvenOS-Web",
+          "type": "Commit",
+          "title": "Enhance SEO, accessibility, and UI components for projects (#23)",
+          "timestamp": "Nov 16, 2026",
+          "url": "https://github.com/SylvenOS/SylvenOS-Web/commit/e8ce631a4d9cb6610027d24d4959865ebd76bd99"
+        },
+        {
+          "id": "75b3fa28f309147b6d8a7b140d0dbebe6aa38bee",
+          "repoName": "SylvenOS-Web",
+          "type": "Commit",
+          "title": "Enhance SEO, accessibility, and UI components for projects (#22)",
+          "timestamp": "Nov 16, 2026",
+          "url": "https://github.com/SylvenOS/SylvenOS-Web/commit/75b3fa28f309147b6d8a7b140d0dbebe6aa38bee"
+        },
         {
           "id": "61794378f366545e63f60664e90b0517138c5a94",
           "repoName": "SylvenOS-Web",
@@ -784,38 +808,6 @@
           "title": "refactor: rename ProfileFoundry to GithubStudio across the application",
           "timestamp": "Nov 8, 2026",
           "url": "https://github.com/SylvenOS/Github-Studio/commit/8c34a8615ba15ffbdc6b0bfb69d7a5fb94f1b59c"
-        },
-        {
-          "id": "3d46c1ecf574f68c42eb2eb020222a24bdf70fe1",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "fix: update README links to point to the live ProfileFoundry site",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/3d46c1ecf574f68c42eb2eb020222a24bdf70fe1"
-        },
-        {
-          "id": "d5eebedf8c408ff8e5e81b7aabb6c232e5ad1cfc",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "feat: v1.0.0 release",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/d5eebedf8c408ff8e5e81b7aabb6c232e5ad1cfc"
-        },
-        {
-          "id": "7850b5285380c7478e41e59a2d167cd383586973",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "refactor: update tests to target the /app route instead of root",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/7850b5285380c7478e41e59a2d167cd383586973"
-        },
-        {
-          "id": "d1552c80aecc2d6673a436037083384c24aff1ea",
-          "repoName": "Github-Studio",
-          "type": "Commit",
-          "title": "feat: enhance documentation with tech stack details and system overview",
-          "timestamp": "Nov 8, 2026",
-          "url": "https://github.com/SylvenOS/Github-Studio/commit/d1552c80aecc2d6673a436037083384c24aff1ea"
         }
       ]
     },
@@ -998,7 +990,6 @@
   ],
   "ecosystem-stats-v1:sylvenos": {
     "repositories": 7,
-    "contributors": 3,
-    "projects": 1
+    "contributors": 3
   }
 }
