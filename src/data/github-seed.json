@@ -4,7 +4,7 @@
       "name": "SylvenOS-Web",
       "slug": "sylvenos-web",
       "description": "The official web platform for Sylven OS, connecting developers through open-source collaboration, education, and real-world software projects.",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/289425715?v=4",
+      "avatarUrl": "https://sylvenos.com/apple-icon.png",
       "status": "Active",
       "difficulty": "Intermediate",
       "techStack": [
@@ -20,7 +20,7 @@
       "createdAt": "2026-07-01T03:06:17Z",
       "updatedAt": "2026-11-07T16:23:13Z",
       "repoUrl": "https://github.com/SylvenOS/SylvenOS-Web",
-      "docsUrl": "https://sylvenos.com",
+      "docsUrl": "https://github.com/SylvenOS/SylvenOS-Web#readme",
       "liveUrl": "https://sylvenos.com/",
       "overview": "SylvenOS-Web is the central interactive web platform and portal for the Sylven OS ecosystem. It delivers real-time project metrics, contributor insights, documentation, and system telemetry through a hyper-responsive Next.js interface.",
       "goals": [
@@ -57,7 +57,7 @@
       "name": "Github-Studio",
       "slug": "github-studio",
       "description": "A visual GitHub profile design studio for creating distinctive developer READMEs with customizable layouts, themes, dynamic stats, animated SVGs, and project showcases.",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/289425715?v=4",
+      "avatarUrl": "https://githubstudio.sylvenos.com/favicon.svg",
       "status": "Active",
       "difficulty": "Intermediate",
       "techStack": [
@@ -71,7 +71,7 @@
       "createdAt": "2026-09-27T19:10:09Z",
       "updatedAt": "2026-11-16T05:37:41Z",
       "repoUrl": "https://github.com/SylvenOS/Github-Studio",
-      "docsUrl": "https://githubstudio.sylvenos.com",
+      "docsUrl": "https://github.com/SylvenOS/Github-Studio#readme",
       "liveUrl": "https://githubstudio.sylvenos.com/",
       "overview": "The Github-Studio module serves as a core infrastructure component within our ecosystem, engineered specifically to handle high-performance operations utilizing modern TypeScript paradigms with near-zero runtime overhead.",
       "goals": [
@@ -105,7 +105,7 @@
     {
       "name": "Github-Studio",
       "description": "A visual GitHub profile design studio for creating distinctive developer READMEs with customizable layouts, themes, dynamic stats, animated SVGs, and project showcases.",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/289425715?v=4",
+      "avatarUrl": "https://githubstudio.sylvenos.com/favicon.svg",
       "status": "Active",
       "difficulty": "Intermediate",
       "techStack": [
@@ -114,13 +114,13 @@
       "lastUpdated": "Nov 16, 2026",
       "openIssues": 0,
       "repoUrl": "https://github.com/SylvenOS/Github-Studio",
-      "docsUrl": "https://githubstudio.sylvenos.com",
+      "docsUrl": "https://github.com/SylvenOS/Github-Studio#readme",
       "liveUrl": "https://githubstudio.sylvenos.com/"
     },
     {
       "name": "SylvenOS-Web",
       "description": "The official web platform for Sylven OS, connecting developers through open-source collaboration, education, and real-world software projects.",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/289425715?v=4",
+      "avatarUrl": "https://sylvenos.com/apple-icon.png",
       "status": "Active",
       "difficulty": "Intermediate",
       "techStack": [
@@ -131,7 +131,7 @@
       "lastUpdated": "Nov 7, 2026",
       "openIssues": 0,
       "repoUrl": "https://github.com/SylvenOS/SylvenOS-Web",
-      "docsUrl": "https://sylvenos.com",
+      "docsUrl": "https://github.com/SylvenOS/SylvenOS-Web#readme",
       "liveUrl": "https://sylvenos.com/"
     }
   ],
@@ -162,7 +162,7 @@
       "has_repository_projects": true,
       "public_repos": 7,
       "public_gists": 0,
-      "followers": 19,
+      "followers": 22,
       "following": 0,
       "html_url": "https://github.com/SylvenOS",
       "created_at": "2026-05-31T14:15:29Z",

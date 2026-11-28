@@ -1,7 +1,8 @@
-import { localProjectRegistry } from "@/config/projectMetadata";
+import { localProjectRegistry, projectIcons } from "@/config/projectMetadata";
 import { Octokit } from "@octokit/rest";
 import { cachedOrFallback } from "@/lib/cache";
 import { githubFetch } from "@/lib/githubFetch";
+import { resolveFavicon } from "@/lib/favicon";
 
 // 1. Unified Octokit Initialization
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GITHUB_ACCESS_TOKEN;
@@ -200,7 +201,7 @@ async function fetchFeaturedProjectsRaw(orgName: string) {
 
     const featuredRepos = repos.filter((repo) => repo.topics?.includes("featured")).slice(0, 6);
 
-    return featuredRepos.map((repo) => {
+    return await Promise.all(featuredRepos.map(async (repo) => {
       const { status, difficulty, techStack } = parseRepoTopics(repo.topics);
 
       const lastUpdated = repo.updated_at
@@ -214,17 +215,17 @@ async function fetchFeaturedProjectsRaw(orgName: string) {
       return {
         name: repo.name,
         description: repo.description || "No project description provided yet.",
-        avatarUrl: repo.owner.avatar_url,
+        avatarUrl: (await resolveFavicon(toLiveUrl(repo.homepage))) ?? repo.owner.avatar_url,
         status,
         difficulty,
         techStack: techStack.length > 0 ? techStack : ["TypeScript"],
         lastUpdated,
         openIssues: repo.open_issues_count || 0,
         repoUrl: repo.html_url,
-        docsUrl: repo.homepage || `${repo.html_url}/wiki`,
+        docsUrl: `${repo.html_url}#readme`,
         liveUrl: toLiveUrl(repo.homepage),
       };
-    });
+    }));
   } catch (error) {
     console.error("Failed to query GitHub repository structures:", error);
     throw error;
@@ -286,7 +287,7 @@ async function fetchAllProjectsRaw(orgName: string) {
           name: repo.name,
           slug: repoNameLower.replace(/[^a-z0-9]+/g, "-"),
           description: repo.description || "System framework utility layer under development.",
-          avatarUrl: repo.owner.avatar_url,
+          avatarUrl: (await resolveFavicon(toLiveUrl(repo.homepage))) ?? repo.owner.avatar_url,
           status,
           difficulty,
           techStack: techStack.length > 0 ? techStack : [primaryLanguage],
@@ -298,7 +299,7 @@ async function fetchAllProjectsRaw(orgName: string) {
           createdAt: repo.created_at || new Date().toISOString(),
           updatedAt: repo.updated_at || new Date().toISOString(),
           repoUrl: repo.html_url,
-          docsUrl: repo.homepage || `${repo.html_url}/wiki`,
+          docsUrl: `${repo.html_url}#readme`,
           liveUrl: toLiveUrl(repo.homepage),
 
           overview: customData?.overview || defaultData.overview,
@@ -364,20 +365,29 @@ export async function getEcosystemStats(orgName: string = DEFAULT_ORG_NAME) {
   );
 }
 
+// Applied after the cache, so editing projectIcons takes effect without waiting
+// for cached GitHub data to expire.
+function withCustomIcon<T extends { name: string; avatarUrl: string }>(project: T): T {
+  const icon = projectIcons[project.name.toLowerCase()];
+  return icon ? { ...project, avatarUrl: icon } : project;
+}
+
 export async function getFeaturedProjects(orgName: string = DEFAULT_ORG_NAME) {
-  return cachedOrFallback(
+  const projects = await cachedOrFallback(
     () => fetchFeaturedProjectsRaw(orgName),
     ["featured-projects-v1", orgName],
     { revalidate: ONE_HOUR, tags: ["github-telemetry", "projects", `org-${orgName}`] },
     [] as Awaited<ReturnType<typeof fetchFeaturedProjectsRaw>>
   );
+  return projects.map(withCustomIcon);
 }
 
 export async function getAllProjects(orgName: string = DEFAULT_ORG_NAME) {
-  return cachedOrFallback(
+  const projects = await cachedOrFallback(
     () => fetchAllProjectsRaw(orgName),
     ["all-projects-v1", orgName],
     { revalidate: ONE_HOUR, tags: ["github-telemetry", "projects", `org-${orgName}`] },
     [] as Awaited<ReturnType<typeof fetchAllProjectsRaw>>
   );
+  return projects.map(withCustomIcon);
 }

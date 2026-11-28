@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getAllProjects } from "@/lib/github";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { absoluteUrl, SITE_NAME, projectJsonLd, webPageJsonLd } from "@/lib/seo";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE, projectJsonLd, webPageJsonLd } from "@/lib/seo";
 
 import { avatarSrc } from "@/lib/avatar";
 interface ProjectDetailsPageProps {
@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
 
   const title = `${project.name} — ${SITE_NAME} Project`;
   const description = project.description || project.overview;
+  // Social networks can't render SVG share images, so fall back to the site image.
+  const shareImage = /\.svg(\?|$)/i.test(project.avatarUrl) ? DEFAULT_OG_IMAGE.url : project.avatarUrl;
 
   return {
     title,
@@ -42,13 +44,13 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
       title,
       description,
       url: `/projects/${project.slug}`,
-      images: [{ url: project.avatarUrl }],
+      images: [{ url: shareImage }],
     },
     twitter: {
       card: "summary",
       title,
       description,
-      images: [project.avatarUrl],
+      images: [shareImage],
     },
   };
 }
@@ -209,7 +211,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 rel="noopener noreferrer"
                 className="block text-center w-full py-2.5 rounded border border-[var(--card-border)] hover:bg-[var(--glass)] font-mono text-xs font-bold transition-all"
               >
-                Docs Website
+                Documentation
               </a>
             </div>
           </div>
