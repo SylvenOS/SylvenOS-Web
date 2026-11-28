@@ -49,7 +49,7 @@ export default function BecomeContributorCTA() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-6 shadow-[var(--shadow-sm)]"
           >
-            Initialization Gateway
+            Get involved
           </m.span>
 
           {/* Core Title */}

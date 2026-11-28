@@ -29,7 +29,7 @@ export default function OrganizationRankings({ rankedContributors = [] }: Organi
         {/* Module Header Area using Typography Tokens */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-[var(--radius-sm)] inline-block mb-4 shadow-[var(--shadow-sm)]">
-            Global Ledger Matrix
+            Across all repositories
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
             Organization Rankings
@@ -64,7 +64,7 @@ export default function OrganizationRankings({ rankedContributors = [] }: Organi
                   className="absolute top-4 left-4 font-mono text-xs font-bold px-2 py-0.5 rounded border" 
                   style={{ color: accentColor, borderColor: `${accentColor}40`, backgroundColor: "var(--glass)" }}
                 >
-                  RANK_0{node.rank}
+                  #{node.rank}
                 </span>
 
                 {/* Profile Portrait Wrapper */}
@@ -89,7 +89,7 @@ export default function OrganizationRankings({ rankedContributors = [] }: Organi
 
                 {/* Total Counter Score Box */}
                 <div className="w-full py-2 px-4 rounded-[var(--radius-sm)] bg-[var(--input-bg)] border border-[var(--card-border)] font-mono text-center transition-colors">
-                  <div className="text-xs text-[var(--disabled)] uppercase tracking-wider mb-0.5">Total Core Commits</div>
+                  <div className="text-xs text-[var(--disabled)] uppercase tracking-wider mb-0.5">Total commits</div>
                   <div className="text-lg font-bold text-[var(--heading)]">{node.totalContributions}</div>
                 </div>
               </m.a>

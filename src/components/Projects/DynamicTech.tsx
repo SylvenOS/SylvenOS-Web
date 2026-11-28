@@ -70,13 +70,13 @@ export default function DynamicTechStack({ projects }: DynamicTechStackProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[var(--card-border)] pb-8 mb-12 gap-6">
           <div className="max-w-xl text-left">
             <span className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase block mb-3">
-              DYNAMIC_TAXONOMY_ROUTING
+              Tech stack
             </span>
             <h2 className="text-3xl font-bold tracking-tight text-[var(--heading)] mb-3">
-              System Architecture Matrix
+              Technologies we use
             </h2>
             <p className="text-xs md:text-sm text-[var(--subtitle)] leading-relaxed">
-              Real-time core dependency distribution mapped via synchronized engine schemas. Every technology used across our projects is represented here — none are excluded.
+              Every technology used across our projects, and how many repositories use it.
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export default function DynamicTechStack({ projects }: DynamicTechStackProps) {
                   : "bg-[var(--glass)] text-[var(--disabled)] border-[var(--card-border)] hover:text-[var(--text)]"
               }`}
             >
-              All Modules
+              All
             </button>
             {activeCategories.map((cat) => (
               <button
@@ -126,7 +126,7 @@ export default function DynamicTechStack({ projects }: DynamicTechStackProps) {
                       {category}
                     </span>
                     <span className="font-mono text-xs text-[var(--disabled)] uppercase bg-[var(--glass)] px-2 py-0.5 rounded border border-[var(--card-border)]">
-                      {aggregatedStats.categories[category].length} Nodes
+                      {aggregatedStats.categories[category].length} total
                     </span>
                   </div>
 
@@ -153,8 +153,8 @@ export default function DynamicTechStack({ projects }: DynamicTechStackProps) {
                 </div>
 
                 <div className="mt-6 pt-3 border-t border-[var(--card-border)] font-mono text-xs text-[var(--disabled)] flex justify-between items-center">
-                  <span>LAYER_STATUS</span>
-                  <span className="text-green-400 uppercase font-bold tracking-wider">● SCHEMA_SYNCED</span>
+                  <span>SOURCE</span>
+                  <span className="text-green-400 uppercase font-bold tracking-wider">GitHub topics</span>
                 </div>
               </m.div>
             ))}

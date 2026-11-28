@@ -29,8 +29,8 @@ export default function ProjectCategories() {
   const categories = [
     {
       title: "Developer Tools",
-      tag: "SYS TOOLS",
-      description: "Core binaries and engineering toolchains designed to optimize system architectures.",
+      tag: "TOOLS",
+      description: "Command-line tools, libraries and SDKs.",
       color: "var(--info)",
       glow: "0 4px 24px rgba(56, 189, 248, 0.12)",
       subcategories: ["CLI", "Utilities", "Libraries", "SDKs"],
@@ -43,8 +43,8 @@ export default function ProjectCategories() {
     },
     {
       title: "Web Applications",
-      tag: "WEB PLATFORM",
-      description: "High-performance modern frontends built for speed, clean UX, and extreme scalability.",
+      tag: "WEB",
+      description: "Fast, modern web apps with a clean user experience.",
       color: "var(--accent)",
       glow: "var(--glow-primary)",
       subcategories: ["Dashboards", "Platforms", "Portals", "SaaS"],
@@ -58,8 +58,8 @@ export default function ProjectCategories() {
     },
     {
       title: "APIs & Services",
-      tag: "NET ORCHESTRATION",
-      description: "Robust backends, data transmission layers, and highly microservices pipelines.",
+      tag: "BACKEND",
+      description: "Backends, APIs and microservices.",
       color: "var(--logo)",
       glow: "var(--glow-logo)",
       subcategories: ["REST APIs", "GraphQL", "Microservices"],
@@ -71,8 +71,8 @@ export default function ProjectCategories() {
     },
     {
       title: "Educational Projects",
-      tag: "EDU ECOSYSTEM",
-      description: "Comprehensive guides, sandboxes, and foundational systems to scale real skills.",
+      tag: "LEARNING",
+      description: "Guides and examples for building real skills.",
       color: "var(--warning)",
       glow: "0 4px 24px rgba(251, 191, 36, 0.12)",
       subcategories: ["Learning Resources", "Tutorials", "Examples"],
@@ -85,8 +85,8 @@ export default function ProjectCategories() {
     },
     {
       title: "Open Source Packages",
-      tag: "PKG DISTRIBUTION",
-      description: "Modular, highly reusable utility blocks built and shared across modern registries.",
+      tag: "PACKAGES",
+      description: "Reusable packages published to public registries.",
       color: "var(--success)",
       glow: "0 4px 24px rgba(52, 211, 153, 0.12)",
       subcategories: ["Reusable npm packages", "React components", "Utilities"],
@@ -121,7 +121,7 @@ export default function ProjectCategories() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Architecture Index
+            Categories
           </m.span>
           
           <m.h2

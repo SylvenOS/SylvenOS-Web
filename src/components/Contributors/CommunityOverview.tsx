@@ -62,44 +62,44 @@ export default function CommunityOverview({ stats }: CommunityOverviewProps) {
     {
       label: "Total Members",
       value: totalContributors > 0 ? totalContributors.toString() : "0 Members",
-      subtext: totalContributors > 0 ? "Engineers securely onboarded to the main GitHub organization matrix." : "Be the first member.",
+      subtext: totalContributors > 0 ? "People in our GitHub organization." : "Be the first member.",
       color: "var(--info)",
-      tag: "CORE_METRIC // 01",
+      tag: "01",
     },
     {
       label: "Active Repositories",
       value: totalRepos > 0 ? totalRepos.toString() : "Launching Soon",
-      subtext: totalRepos > 0 ? "Public production codebases actively maintained on our open index." : "Core source components preparing for initial commit.",
+      subtext: totalRepos > 0 ? "Public repositories on GitHub." : "The first repositories are on the way.",
       color: "var(--accent)",
-      tag: "CORE_METRIC // 02",
+      tag: "02",
     },
     {
       label: "Ecosystem Followers",
       value: followersCount > 0 ? followersCount.toString() : "Growing Base",
-      subtext: "Developers monitoring updates and pipeline tracking logs natively on GitHub.",
+      subtext: "People following the organization on GitHub.",
       color: "var(--logo)",
-      tag: "CORE_METRIC // 03",
+      tag: "03",
     },
     {
       label: "Community Status",
       value: totalContributors > 1 ? "Growing Community" : "Assembling Group",
-      subtext: "Ecosystem operational index and collaboration framework progression.",
+      subtext: "Where the community is today.",
       color: "var(--success)",
-      tag: "CORE_METRIC // 04",
+      tag: "04",
     },
     {
-      label: "Ecosystem Governance",
+      label: "How we run",
       value: "Building Together",
-      subtext: "Decentralized code validation layers managed entirely via open community syncs.",
+      subtext: "Decisions and code review happen in the open.",
       color: "var(--warning)",
-      tag: "CORE_METRIC // 05",
+      tag: "05",
     },
     {
       label: "Geographic Location",
       value: stats?.orgData?.location || "Global Footprint",
-      subtext: "Primary node registry origin tracking decentralized nodes worldwide.",
+      subtext: "Where the organization is based on GitHub.",
       color: "var(--text)",
-      tag: "CORE_METRIC // 06",
+      tag: "06",
     },
   ];
 
@@ -122,7 +122,7 @@ export default function CommunityOverview({ stats }: CommunityOverviewProps) {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]"
           >
-            Telemetry Verification
+            From GitHub
           </m.span>
           
           <m.h2
@@ -142,7 +142,7 @@ export default function CommunityOverview({ stats }: CommunityOverviewProps) {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Real open-source groups scale using absolute clarity. We extract verified runtime updates directly from the <span className="font-mono text-xs text-[var(--heading)] px-1.5 py-0.5 bg-[var(--glass)] rounded border border-[var(--card-border)]">SylvenOS</span> GitHub organization payload.
+            Real open-source groups scale using absolute clarity. We extract verified runtime updates directly from the <span className="font-mono text-xs text-[var(--heading)] px-1.5 py-0.5 bg-[var(--glass)] rounded border border-[var(--card-border)]">SylvenOS</span> on GitHub.
           </m.p>
         </div>
 
@@ -196,8 +196,8 @@ export default function CommunityOverview({ stats }: CommunityOverviewProps) {
             className="p-6 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--glass)] max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 backdrop-blur-md"
           >
             <div className="text-center sm:text-left">
-              <h4 className="text-sm font-bold text-[var(--heading)] mb-1">Active Mesh Matrix Members</h4>
-              <p className="text-xs text-[var(--subtitle)]">Direct cryptographic avatar streams from the latest core organization commit logs.</p>
+              <h4 className="text-sm font-bold text-[var(--heading)] mb-1">Members</h4>
+              <p className="text-xs text-[var(--subtitle)]">Public members of our GitHub organization.</p>
             </div>
             
             <div className="flex flex-wrap items-center justify-center -space-x-3 hover:space-x-1 transition-all duration-300">

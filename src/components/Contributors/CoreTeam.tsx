@@ -42,14 +42,14 @@ export default function DynamicCoreTeam({
         {/* Module Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono font-bold tracking-widest text-[var(--info)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]">
-            Active Cluster Identities
+            The people
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
             Our Team
           </h2>
           <p className="text-sm md:text-base text-[var(--subtitle)] leading-relaxed">
             {orgDescription ||
-              "Verified operational nodes synced directly from the organization registry pipeline."}
+              "Listed from our GitHub organization."}
           </p>
         </div>
 

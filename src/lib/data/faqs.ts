@@ -52,7 +52,7 @@ export const faqData = [
   {
     "id": "become-maintainer",
     "question": "How do I become a maintainer or core team member?",
-    "answer": "Consistent, high-quality contributions over time are the path to ecosystem leadership. Active contributors are invited to review incoming code, manage features, and mentor newer members as maintainers."
+    "answer": "Consistent, high-quality contributions over time are the path to becoming a maintainer. Active contributors are invited to review incoming code, manage features, and mentor newer members as maintainers."
   },
   {
     "id": "community-support",

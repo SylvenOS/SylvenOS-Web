@@ -15,23 +15,12 @@ const ORG_NAME = "sylvenos";
 
 // 2. Extract static fallback to avoid re-allocating memory on every request
 const DEFAULT_FALLBACK_SPEC = {
-  overview: "System framework utility layer under active architecture design.",
-  goals: [
-    "Expand unit testing parameters",
-    "Expose structured configuration interfaces",
-  ],
-  features: [
-    "Modular runtime configuration settings",
-    "Standardized ecosystem logging",
-  ],
-  architecture: [
-    {
-      layer: "Core Engine",
-      description: "Standard asynchronous execution architecture.",
-    },
-  ],
+  overview: "No project overview has been written yet. See the repository README for details.",
+  goals: [] as string[],
+  features: [] as string[],
+  architecture: [] as { layer: string; description: string }[],
   contributionGuide:
-    "Standard fork-and-pull workflow applies. Submit PRs against the main staging branch.",
+    "Standard fork-and-pull workflow applies. Submit PRs against the main branch.",
 };
 
 // 3. Helper to safely decode Base64 in both Node and Cloudflare Edge runtimes

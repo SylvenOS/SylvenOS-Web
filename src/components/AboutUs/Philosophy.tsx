@@ -39,35 +39,35 @@ export default function SylvenPhilosophy() {
       phase: "01",
       title: "Learn",
       action: "Understand concepts.",
-      desc: "Deconstruct foundational systems and architectural paradigms before writing the first line of code.",
+      desc: "Understand how something works before you write code.",
       color: "var(--info)",
     },
     {
       phase: "02",
       title: "Build",
       action: "Apply them to real software.",
-      desc: "Ship production-ready code directly into shared repositories to transform theoretical knowledge into skill.",
+      desc: "Add real code to shared repositories and turn theory into skill.",
       color: "var(--accent)",
     },
     {
       phase: "03",
       title: "Educate",
       action: "Write documentation. Teach others.",
-      desc: "Codify lessons learned by expanding core wikis, performing peer reviews, and guiding incoming contributors.",
+      desc: "Write down what you learn, review others' work and help newcomers.",
       color: "var(--logo)",
     },
     {
       phase: "04",
       title: "Improve",
       action: "Receive feedback.",
-      desc: "Engage with automated deployment pipelines, structural testing, and candid community code revisions.",
+      desc: "Learn from tests, automated checks and honest code review.",
       color: "var(--warning)",
     },
     {
       phase: "05",
       title: "Grow",
       action: "Become better engineers.",
-      desc: "Amplify individual capability into collective engine proficiency, evolving from learner to systems architect.",
+      desc: "Move from learner to someone who can design whole systems.",
       color: "var(--success)",
     },
   ];
@@ -93,7 +93,7 @@ export default function SylvenPhilosophy() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--info)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Execution Engine
+            How we learn
           </m.span>
           
           <m.h2
@@ -113,7 +113,7 @@ export default function SylvenPhilosophy() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Instead of collecting static rules, our community operates inside a continuous refinement loop. We think in cycles, ensuring knowledge never reaches an artificial dead end.
+            We learn in a cycle, so what one person learns gets passed on to the next.
           </m.p>
         </div>
 
@@ -185,12 +185,12 @@ export default function SylvenPhilosophy() {
               </svg>
             </div>
             <div>
-              <h4 className="text-base font-bold text-[var(--heading)] tracking-tight">The Self-Sustaining Loop</h4>
-              <p className="text-xs text-[var(--subtitle)]">Once capability is achieved, the cycle resets at a higher plane of complexity.</p>
+              <h4 className="text-base font-bold text-[var(--heading)] tracking-tight">Then it starts again</h4>
+              <p className="text-xs text-[var(--subtitle)]">Once you are comfortable, take on something harder.</p>
             </div>
           </div>
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--success)] bg-[var(--hover-bg)] px-3 py-1 rounded border border-[var(--card-border)] whitespace-nowrap">
-            GOTO // Phase_01
+            Back to learning
           </span>
         </m.div>
 

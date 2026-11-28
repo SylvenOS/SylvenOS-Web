@@ -34,13 +34,13 @@ export default function TopContributors({ contributors = [], limit = 3 }: { cont
         {/* Module Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4">
-            High Velocity Cluster Nodes
+            Most active
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
             Top Contributors
           </h2>
           <p className="text-sm md:text-base text-[var(--subtitle)]">
-            Live infrastructure rankings evaluated by real-time code velocity and commit weight.
+            Ranked by number of commits on GitHub.
           </p>
         </div>
 
@@ -66,18 +66,18 @@ export default function TopContributors({ contributors = [], limit = 3 }: { cont
                 {/* Visual Accent Flairs for Top Performer */}
                 {isRankOne && (
                   <div className="absolute top-0 right-0 bg-[var(--logo)] text-[var(--bg)] text-xs font-mono font-bold tracking-widest uppercase px-3 py-1 rounded-bl">
-                    SYSTEM_LEAD // 01
+                    Top contributor
                   </div>
                 )}
 
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <span className="font-mono text-xs text-[var(--disabled)] font-bold select-none">
-                      NODE_RANK // 0{idx + 1}
+                      Rank {idx + 1}
                     </span>
                     {!isRankOne && (
                       <span className="font-mono text-xs text-[var(--success)] font-bold tracking-widest bg-[var(--glass)] border border-[var(--card-border)] px-2 py-0.5 rounded">
-                        ACTIVE_NODE
+                        Active
                       </span>
                     )}
                   </div>
@@ -97,7 +97,7 @@ export default function TopContributors({ contributors = [], limit = 3 }: { cont
                         {node.login}
                       </h3>
                       <p className="text-xs font-mono text-[var(--subtitle)] mt-0.5">
-                        {node.type} Subsystem Node
+                        {node.type} Contributor
                       </p>
                     </div>
                   </div>
@@ -105,11 +105,11 @@ export default function TopContributors({ contributors = [], limit = 3 }: { cont
                   {/* Contributions Telemetry Display */}
                   <div className="mt-4 p-4 rounded bg-[var(--glass)] border border-[var(--card-border)] group-hover:border-[var(--border)] transition-colors">
                     <div className="text-xs font-mono font-bold tracking-wider text-[var(--muted)] uppercase mb-1">
-                      Verified System Contributions
+                      Contributions
                     </div>
                     <div className="text-2xl font-bold font-mono tracking-tight text-[var(--heading)] flex items-baseline gap-2">
                       {node.contributions}
-                      <span className="text-xs text-[var(--subtitle)] font-sans">commits / additions</span>
+                      <span className="text-xs text-[var(--subtitle)] font-sans">commits</span>
                     </div>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default function TopContributors({ contributors = [], limit = 3 }: { cont
                     rel="noreferrer" 
                     className="text-[var(--muted)] hover:text-[var(--heading)] transition-colors flex items-center gap-1.5 text-xs font-mono"
                   >
-                    inspect_profile
+                    View profile
                     <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>

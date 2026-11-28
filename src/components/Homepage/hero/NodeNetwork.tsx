@@ -5,7 +5,7 @@ export function NodeNetwork() {
   return (
     <div className="w-full max-w-[500px] aspect-square relative flex items-center justify-center z-10">
       {/* Background Glow */}
-      <div className="absolute w-40 h-40 bg-[var(--primary)]/20 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute w-40 h-40 bg-[var(--primary)]/20 rounded-full blur-3xl " />
 
       {/* Central Node (The Seed) */}
       <div className="relative z-20 w-24 h-24 bg-[var(--glass)] border-2 border-[var(--primary)] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(var(--primary-rgb),0.3)] backdrop-blur-md">

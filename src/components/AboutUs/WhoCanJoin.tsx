@@ -31,9 +31,9 @@ export default function WhoCanJoin() {
     {
       title: "Students",
       subtitle: "Learn by contributing.",
-      desc: "Escape tutorial hell. Bridge the gap between classroom theory and multi-developer production code environments.",
+      desc: "Escape tutorial hell. Go from classroom theory to working on a shared codebase.",
       color: "var(--info)",
-      tag: "ROLE // ACADEMIC",
+      tag: "Student",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
@@ -44,9 +44,9 @@ export default function WhoCanJoin() {
     {
       title: "Developers",
       subtitle: "Build production software.",
-      desc: "Architect backends, optimize frontends, and engineer components alongside cross-functional engineering leads.",
+      desc: "Work on backends, frontends and components with other engineers.",
       color: "var(--accent)",
-      tag: "ROLE // ARCHITECT",
+      tag: "Developer",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <polyline points="16 18 22 12 16 6" />
@@ -57,9 +57,9 @@ export default function WhoCanJoin() {
     {
       title: "Designers",
       subtitle: "Improve user experience.",
-      desc: "Transform UI/UX mockups, refine layout accessibility, and map user flows directly into real codebase designs.",
+      desc: "Turn mockups into real interfaces and improve accessibility and user flows.",
       color: "var(--logo)",
-      tag: "ROLE // CREATIVE",
+      tag: "Designer",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <circle cx="12" cy="12" r="10" />
@@ -70,9 +70,9 @@ export default function WhoCanJoin() {
     {
       title: "Data Scientists & ML Engineers",
       subtitle: "Train models & extract insights.",
-      desc: "Build predictive pipelines, optimize telemetry processing scripts, and construct real open intelligence modules.",
+      desc: "Build data processing scripts and open machine-learning modules.",
       color: "var(--success)",
-      tag: "ROLE // INTELLIGENCE",
+      tag: "Data",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <line x1="18" y1="20" x2="18" y2="10" />
@@ -84,9 +84,9 @@ export default function WhoCanJoin() {
     {
       title: "Cybersecurity Specialists",
       subtitle: "Secure systems & audit code.",
-      desc: "Conduct automated dependency threat scans, harden authentication layers, and protect application frameworks.",
+      desc: "Scan dependencies, harden sign-in and protect our applications.",
       color: "var(--danger)",
-      tag: "ROLE // SEC_OPS",
+      tag: "Security",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -96,9 +96,9 @@ export default function WhoCanJoin() {
     {
       title: "DevOps Engineers",
       subtitle: "Automate infrastructure.",
-      desc: "Optimize custom continuous integration tracks, monitor build runtimes, and configure deployment instances.",
+      desc: "Improve CI, watch build times and manage deployments.",
       color: "var(--warning)",
-      tag: "ROLE // INFRA",
+      tag: "DevOps",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
@@ -108,9 +108,9 @@ export default function WhoCanJoin() {
     {
       title: "QA & Testers",
       subtitle: "Guarantee software quality.",
-      desc: "Uncover logic errors, write robust end-to-end user testing files, and safeguard master branch stability.",
+      desc: "Find bugs, write end-to-end tests and keep the main branch healthy.",
       color: "var(--text)",
-      tag: "ROLE // QUALITY",
+      tag: "Testing",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
@@ -121,9 +121,9 @@ export default function WhoCanJoin() {
     {
       title: "Technical Writers",
       subtitle: "Clear documentation & guides.",
-      desc: "Demystify deployment setup steps, draft structured reference manuals, and update code wikis.",
+      desc: "Explain setup steps, write reference docs and keep wikis current.",
       color: "var(--subtitle)",
-      tag: "ROLE // KNOWLEDGE",
+      tag: "Writing",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -137,9 +137,9 @@ export default function WhoCanJoin() {
     {
       title: "Anyone Curious",
       subtitle: "Willing to learn? Welcome.",
-      desc: "No strict experience checklists enforced here. If you have active drive and want to build together, you belong.",
+      desc: "There is no experience checklist. If you want to build together, you belong.",
       color: "var(--logo)",
-      tag: "ROLE // OPEN_BOUND",
+      tag: "Everyone",
       glow: "var(--glow-logo)",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
@@ -171,7 +171,7 @@ export default function WhoCanJoin() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]"
           >
-            Perimeter Permissions
+            Everyone welcome
           </m.span>
           
           <m.h2
@@ -191,7 +191,7 @@ export default function WhoCanJoin() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Many engineers hesitate because they think open source is a gated sanctuary exclusively for veterans. We reject that logic. Sylven OS is a multi-discipline perimeter open to all tech verticals.
+            Many engineers hesitate because they think open source is a gated sanctuary exclusively for veterans. We disagree. Sylven OS is open to every area of tech.
           </m.p>
         </div>
 

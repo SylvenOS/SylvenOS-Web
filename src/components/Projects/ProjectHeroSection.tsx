@@ -87,7 +87,7 @@ export default function HeroSection() {
               variants={textItemVariants}
               className="self-start text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6 shadow-[var(--shadow-sm)]"
             >
-              Ecosystem Index
+              Projects
             </m.span>
             
             <m.h1
@@ -95,7 +95,7 @@ export default function HeroSection() {
               className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--heading)] leading-[1.1] mb-6"
             >
               Explore Our <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--heading)] via-[var(--primary)] to-[var(--logo)]">
+              <span className="text-[var(--accent)]">
                 Projects
               </span>
             </m.h1>
@@ -240,7 +240,7 @@ export default function HeroSection() {
                   </svg>
                   {/* Clean Operator Pill Name */}
                   <div className="bg-[var(--primary)] text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap">
-                    open_source
+                    open source
                   </div>
                 </m.div>
               </div>

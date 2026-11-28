@@ -97,7 +97,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
         {/* Navigation Breadcrumb */}
         <div className="mb-8 font-mono text-xs">
           <Link href="/projects#projects" className="text-[var(--disabled)] hover:text-[var(--accent)] transition-colors">
-            ← BACK TO REGISTRY
+            ← Back to projects
           </Link>
         </div>
 
@@ -116,12 +116,13 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
           {/* Main detailed spec panels */}
           <div className="md:col-span-2 space-y-10">
             <section>
-              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-3">Detailed Overview</h2>
+              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-3">Overview</h2>
               <p data-speakable className="text-base leading-relaxed text-[var(--subtitle)]">{project.overview}</p>
             </section>
 
+            {project.features.length > 0 && (
             <section>
-              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">System Features</h2>
+              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Features</h2>
               <ul className="space-y-3">
                 {project.features.map((feat, i) => (
                   <li key={i} className="text-sm text-[var(--text)] flex gap-2">
@@ -130,9 +131,11 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 ))}
               </ul>
             </section>
+            )}
 
+            {project.architecture.length > 0 && (
             <section>
-              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Architecture Schema</h2>
+              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Architecture</h2>
               <div className="space-y-4">
                 {project.architecture.map((layer, i) => (
                   <div key={i} className="p-4 bg-[var(--card-bg)] border border-[var(--card-border)] rounded">
@@ -142,24 +145,25 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 ))}
               </div>
             </section>
+            )}
           </div>
 
           {/* Right hand metadata sidebar panel */}
           <div className="space-y-8 bg-[var(--card-bg)] border border-[var(--card-border)] p-6 rounded-[var(--radius-md)] h-fit">
             <div>
-              <h3 className="text-xs font-mono text-[var(--disabled)] uppercase mb-3">Status Metrics</h3>
+              <h3 className="text-xs font-mono text-[var(--disabled)] uppercase mb-3">Details</h3>
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex justify-between">
                   <span className="text-[var(--disabled)]">STATUS:</span>
                   <span className="font-bold text-green-400">{project.status}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[var(--disabled)]">DIFF:</span>
+                  <span className="text-[var(--disabled)]">LEVEL:</span>
                   <span className="font-bold">{project.difficulty}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--disabled)]">STARS:</span>
-                  <span className="font-bold">{project.stars} ⭐</span>
+                  <span className="font-bold">{project.stars}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--disabled)]">LICENSE:</span>

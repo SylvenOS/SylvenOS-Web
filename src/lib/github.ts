@@ -49,28 +49,11 @@ function parseRepoTopics(topics: string[] = []) {
 
 function buildDefaultMetadata(repoName: string, primaryLanguage: string) {
   return {
-    overview: `The ${repoName} module serves as a core infrastructure component within our ecosystem, engineered specifically to handle high-performance operations utilizing modern ${primaryLanguage} paradigms with near-zero runtime overhead.`,
-    goals: [
-      `Optimize execution performance in ${primaryLanguage} workloads`,
-      `Expose clean, standardized API surfaces for developers`,
-      `Expand test suite coverage past the 85% threshold`,
-    ],
-    features: [
-      `Modular runtime configuration settings`,
-      `Asynchronous event loop tracking built in ${primaryLanguage}`,
-      `Comprehensive, structured logging and diagnostics out of the box`,
-    ],
-    architecture: [
-      {
-        layer: "Application Layer",
-        description: `Primary interfaces and application runtime executed via ${primaryLanguage}.`,
-      },
-      {
-        layer: "Utility Layer",
-        description: "Localized schema parsing, safety validation, and process optimization modules.",
-      },
-    ],
-    contributionGuide: `We love open-source contributions! To get started on ${repoName}:\n\n1. Fork the repository and create a descriptive branch.\n2. Add your features, bug fixes, or enhancements.\n3. Open a Pull Request back to the master branch. All tests must pass prior to merge consideration.`,
+    overview: `${repoName} is an open-source ${primaryLanguage} project maintained by the Sylven OS community. See the repository README for details.`,
+    goals: [] as string[],
+    features: [] as string[],
+    architecture: [] as { layer: string; description: string }[],
+    contributionGuide: `We love open-source contributions! To get started on ${repoName}:\n\n1. Fork the repository and create a descriptive branch.\n2. Add your features, bug fixes, or enhancements.\n3. Open a Pull Request to the main branch. Tests must pass before it can be merged.`,
   };
 }
 
@@ -286,7 +269,7 @@ async function fetchAllProjectsRaw(orgName: string) {
         return {
           name: repo.name,
           slug: repoNameLower.replace(/[^a-z0-9]+/g, "-"),
-          description: repo.description || "System framework utility layer under development.",
+          description: repo.description || "No project description provided yet.",
           avatarUrl: (await resolveFavicon(toLiveUrl(repo.homepage))) ?? repo.owner.avatar_url,
           status,
           difficulty,
@@ -314,7 +297,7 @@ async function fetchAllProjectsRaw(orgName: string) {
               status === "Completed"
                 ? "Phase 3: Production Maintenance"
                 : status === "Planning"
-                ? "Phase 1: Architecture Blueprinting"
+                ? "Phase 1: Planning"
                 : "Phase 2: Active Beta",
           },
         };

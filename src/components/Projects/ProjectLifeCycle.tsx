@@ -21,15 +21,15 @@ interface LifecycleStage {
     glow: string;
   };
   description: string;
-  telemetry: string;
-  impact: string;
+  stability: string;
+  helpWanted: string;
   apiSurface: string;
 }
 
 const LIFECYCLE_STAGES: LifecycleStage[] = [
   {
     id: "idea",
-    phase: "01 IDEA",
+    phase: "STEP 01",
     badgeText: "Idea",
     colorTheme: {
       text: "text-cyan-400",
@@ -37,14 +37,14 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-cyan-500/20",
       glow: "rgba(6, 182, 212, 0.18)",
     },
-    description: "Conceptual architectures and preliminary research specs. Open for early architectural debates, RFCs, and foundational community feedback loops.",
-    telemetry: "STABILITY // EXPERIMENTAL",
-    impact: "CONTRB // ARCHITECTURE DEBATE",
-    apiSurface: "MUTABLE_MOCK_DATA"
+    description: "An early idea and some research. A good time to discuss the design and share feedback.",
+    stability: "Experimental",
+    helpWanted: "Design discussion",
+    apiSurface: "Not defined yet"
   },
   {
     id: "planning",
-    phase: "02 PLANNING",
+    phase: "STEP 02",
     badgeText: "Planning",
     colorTheme: {
       text: "text-blue-400",
@@ -52,14 +52,14 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-blue-500/20",
       glow: "rgba(59, 130, 246, 0.18)",
     },
-    description: "Scope definition, internal API design mockups, and foundational milestone mapping. Core engineering cells are establishing structural patterns.",
-    telemetry: "STABILITY // PRE-ALPHA",
-    impact: "CONTRB // INTERFACE DESIGN",
-    apiSurface: "SPEC_DRAFT_PENDING"
+    description: "Deciding what to build, sketching the API and setting milestones.",
+    stability: "Pre-alpha",
+    helpWanted: "Interface design",
+    apiSurface: "Being drafted"
   },
   {
     id: "development",
-    phase: "03 DEVELOPMENT",
+    phase: "STEP 03",
     badgeText: "Development",
     colorTheme: {
       text: "text-amber-400",
@@ -67,14 +67,14 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-amber-500/20",
       glow: "rgba(245, 158, 11, 0.18)",
     },
-    description: "Active code generation, aggressive branch syncing, and test suite composition. High engine velocity with frequent breaking changes upstream.",
-    telemetry: "STABILITY // UNSTABLE",
-    impact: "CONTRB // CORE FEATURE BUILD",
-    apiSurface: "FLUID_BREAKING"
+    description: "Being built and tested. Expect frequent breaking changes.",
+    stability: "Unstable",
+    helpWanted: "Building features",
+    apiSurface: "May break"
   },
   {
     id: "beta",
-    phase: "04 BETA",
+    phase: "STEP 04",
     badgeText: "Beta",
     colorTheme: {
       text: "text-purple-400",
@@ -82,14 +82,14 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-purple-500/20",
       glow: "rgba(168, 85, 247, 0.18)",
     },
-    description: "Feature-complete release candidates undergoing localized integration tests. Safe for developer sandboxes and early evaluation architectures.",
-    telemetry: "STABILITY // TESTING RCs",
-    impact: "CONTRB // EDGE CASE EDGE",
-    apiSurface: "LOCKING_STABILIZED"
+    description: "Features are complete and being tested. Fine to try out, not yet for production.",
+    stability: "Release candidate",
+    helpWanted: "Edge cases",
+    apiSurface: "Settling"
   },
   {
     id: "stable",
-    phase: "05 STABLE",
+    phase: "STEP 05",
     badgeText: "Stable",
     colorTheme: {
       text: "text-green-400",
@@ -97,14 +97,14 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-green-500/20",
       glow: "rgba(34, 197, 94, 0.18)",
     },
-    description: "Production-ready, battle-tested runtime environments. Strict semantic versioning rules apply. Backed by automated backward compatibility tests.",
-    telemetry: "STABILITY // PRODUCTION SAFE",
-    impact: "CONTRB // PLUGINS & EXTENSIONS",
-    apiSurface: "IMMUTABLE_SEMVER"
+    description: "Ready for production use, with semantic versioning.",
+    stability: "Production-ready",
+    helpWanted: "Plugins and extensions",
+    apiSurface: "Versioned"
   },
   {
     id: "maintenance",
-    phase: "06 MAINTENANCE",
+    phase: "STEP 06",
     badgeText: "Maintenance",
     colorTheme: {
       text: "text-zinc-400",
@@ -112,14 +112,14 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-zinc-500/20",
       glow: "rgba(113, 113, 122, 0.18)",
     },
-    description: "Feature development frozen. The codebase remains highly optimal, receiving priority patches for dependencies and zero-day threat variables.",
-    telemetry: "STABILITY // LEGACY SECURE",
-    impact: "CONTRB // PATCH LIFECYCLE",
-    apiSurface: "DEPRECATION_WARNINGS"
+    description: "No new features. Security and dependency fixes only.",
+    stability: "Security fixes",
+    helpWanted: "Patches",
+    apiSurface: "Deprecation notices"
   },
   {
     id: "archived",
-    phase: "07 ARCHIVED",
+    phase: "STEP 07",
     badgeText: "Archived",
     colorTheme: {
       text: "text-red-400",
@@ -127,10 +127,10 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       border: "border-red-500/20",
       glow: "rgba(239, 68, 68, 0.18)",
     },
-    description: "Read-only blueprint tracking. The codebase stands frozen as an educational artifact or historical asset. No issues or pull requests will process.",
-    telemetry: "STABILITY // DEPRECATED",
-    impact: "CONTRB // READ ONLY HUB",
-    apiSurface: "TERMINATED_RETIRED"
+    description: "Read-only. Kept for reference; issues and pull requests are closed.",
+    stability: "Deprecated",
+    helpWanted: "None",
+    apiSurface: "Retired"
   }
 ];
 
@@ -164,15 +164,15 @@ function StageBody({ stage }: { stage: LifecycleStage }) {
 
       <dl className="grid grid-cols-1 gap-3 border-t border-[var(--card-border)] pt-4 font-mono text-xs">
         <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
-          <dt className="text-[var(--disabled)]">STABILITY</dt>
-          <dd className="text-[var(--heading)] font-bold break-words">{stage.telemetry.split(" // ")[1]}</dd>
+          <dt className="text-[var(--disabled)]">Stability</dt>
+          <dd className="text-[var(--heading)] font-bold break-words">{stage.stability}</dd>
         </div>
         <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
-          <dt className="text-[var(--disabled)]">CONTRIBUTION</dt>
-          <dd className="text-[var(--heading)] font-bold break-words">{stage.impact.split(" // ")[1]}</dd>
+          <dt className="text-[var(--disabled)]">Help wanted</dt>
+          <dd className="text-[var(--heading)] font-bold break-words">{stage.helpWanted}</dd>
         </div>
         <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
-          <dt className="text-[var(--disabled)]">API SURFACE</dt>
+          <dt className="text-[var(--disabled)]">API</dt>
           <dd className={`font-bold break-words ${stage.colorTheme.text}`}>{stage.apiSurface}</dd>
         </div>
       </dl>
@@ -444,13 +444,13 @@ export default function ProjectLifecycle() {
           {/* Header Block */}
           <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
             <span className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4">
-              OPERATIONAL_MATURITY_MATRIX
+              Lifecycle
             </span>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
-              Ecosystem Pipelines
+              Project stages
             </h2>
             <p className="text-sm md:text-base text-[var(--subtitle)] leading-relaxed">
-              Every library, module, and API in our registry follows strict lifecycle tracking metrics. Evaluate architectural risks contextually at a single glance.
+              Every project moves through these stages. Check the stage to know what to expect.
             </p>
           </div>
         </div>

@@ -49,10 +49,10 @@ export default function JoinTheMovement() {
         >
           {/* Top-Right and Bottom-Left Framing Coordinate Elements */}
           <div className="absolute top-4 right-4 font-mono text-xs text-[var(--disabled)] tracking-widest hidden sm:block">
-            INIT_SEQUENCE // GO_LIVE
+            Get started
           </div>
           <div className="absolute bottom-4 left-4 font-mono text-xs text-[var(--disabled)] tracking-widest hidden sm:block">
-            MESH_STATUS // OPERATIONAL
+            Open to everyone
           </div>
 
           {/* Section Indicator Badge */}
@@ -60,7 +60,7 @@ export default function JoinTheMovement() {
             variants={elementVariants}
             className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6 shadow-[var(--shadow-sm)]"
           >
-            Finalization Node
+            Join us
           </m.span>
 
           {/* Core Closing Catchphrase Statement */}
@@ -83,7 +83,7 @@ export default function JoinTheMovement() {
             variants={elementVariants}
             className="text-sm md:text-base text-[var(--subtitle)] max-w-xl leading-relaxed mb-10"
           >
-            Join us in creating software, sharing knowledge, and helping developers grow. Let&apos;s construct the open infrastructure of tomorrow, one branch at a time.
+            Join us in creating software, sharing knowledge, and helping developers grow. Pick a project and start with a small change.
           </m.p>
 
           {/* Highly Interactive CTA Actions Block */}
@@ -109,8 +109,8 @@ export default function JoinTheMovement() {
           {/* Micro Telemetry Inline Loop Indicator */}
           <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--card-border)] to-transparent mt-12" />
           <div className="mt-4 flex items-center gap-2 font-mono text-xs text-[var(--disabled)]">
-            <span className="w-1 h-1 rounded-full bg-[var(--logo)] animate-ping" />
-            Active clusters synchronized. Sync code bases on connection initialization.
+            <span className="w-1 h-1 rounded-full bg-[var(--logo)] " />
+            No application needed. Everything happens in the open on GitHub.
           </div>
 
         </m.div>

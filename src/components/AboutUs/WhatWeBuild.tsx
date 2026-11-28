@@ -31,7 +31,7 @@ export default function WhatWeBuild() {
     {
       title: "Developer Tools",
       subtitle: "Reusable utilities.",
-      description: "CLI scripts, custom build pipelines, automation hooks, and performance extensions designed to optimize the everyday developer workflow.",
+      description: "Command-line tools, build scripts and extensions that make daily development easier.",
       color: "var(--info)",
       glow: "0 4px 24px rgba(56, 189, 248, 0.12)",
       icon: (
@@ -45,7 +45,7 @@ export default function WhatWeBuild() {
     {
       title: "Admin Dashboards",
       subtitle: "Production-ready templates.",
-      description: "Highly interactive management control panels featuring comprehensive data visualization engines, unified state management, and modern secure authentication layouts.",
+      description: "Admin panels with charts, sensible state management and secure sign-in screens.",
       color: "var(--accent)",
       glow: "var(--glow-primary)",
       icon: (
@@ -60,7 +60,7 @@ export default function WhatWeBuild() {
     {
       title: "APIs",
       subtitle: "Backend services.",
-      description: "Robust, decoupled backend architectures utilizing performant REST and GraphQL frameworks built for hyper-efficient data fetching, clean access-control models, and horizontal scale.",
+      description: "REST and GraphQL backends with clear access control.",
       color: "var(--logo)",
       glow: "var(--glow-logo)",
       icon: (
@@ -75,7 +75,7 @@ export default function WhatWeBuild() {
     {
       title: "Open Libraries",
       subtitle: "Reusable packages.",
-      description: "Isolated, highly modular npm/pypi software modules built on rigorous open-source semantic versioning protocols, type-safety guarantees, and zero externalbloat logic.",
+      description: "Small npm and PyPI packages with types, semantic versioning and few dependencies.",
       color: "var(--success)",
       glow: "0 4px 24px rgba(52, 211, 153, 0.12)",
       icon: (
@@ -89,7 +89,7 @@ export default function WhatWeBuild() {
     {
       title: "Educational Resources",
       subtitle: "Tutorials. Documentation. Guides.",
-      description: "Granular codebase architectures, comprehensive implementation walk-throughs, and interactive technical documentation built to convert zero-context learners into code integration pros.",
+      description: "Walkthroughs and documentation that take you from no context to your first change.",
       color: "var(--warning)",
       glow: "0 4px 24px rgba(251, 191, 36, 0.12)",
       icon: (
@@ -102,7 +102,7 @@ export default function WhatWeBuild() {
     {
       title: "Community Projects",
       subtitle: "Collaborative initiatives.",
-      description: "Decentralized ecosystem experiments built from modern distributed protocols, crowd-sourced functional extensions, and internal platforms entirely maintained by active members.",
+      description: "Experiments and internal tools suggested and maintained by members.",
       color: "var(--border)",
       glow: "0 4px 24px rgba(255, 255, 255, 0.08)",
       icon: (
@@ -135,7 +135,7 @@ export default function WhatWeBuild() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Ecosystem Output
+            Our work
           </m.span>
           
           <m.h2
@@ -155,7 +155,7 @@ export default function WhatWeBuild() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Instead of single isolated frameworks, we ship production software models across foundational verticals. Here is where our community allocates its architectural focus.
+            These are the kinds of software our community works on.
           </m.p>
         </div>
 

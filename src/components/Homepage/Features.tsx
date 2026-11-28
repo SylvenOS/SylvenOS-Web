@@ -9,11 +9,11 @@ export default function Features() {
       {/* Header Container */}
       <div data-speakable="about" className="relative z-10 max-w-[900px] mx-auto text-center mb-[90px]">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[var(--glass)] border border-[var(--card-border)] text-[var(--text)] tracking-wide uppercase mb-5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--logo)] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--logo)] " />
           The Ecosystem
         </span>
 
-        <h2 className="text-4xl md:text-[3.5rem] font-bold tracking-tight mb-6 bg-gradient-to-b from-[var(--text)] to-[var(--text)]/75 bg-clip-text text-transparent leading-none">
+        <h2 className="text-4xl md:text-[3.5rem] font-bold tracking-tight mb-6 leading-none text-[var(--heading)]">
           What is Sylven OS?
         </h2>
 

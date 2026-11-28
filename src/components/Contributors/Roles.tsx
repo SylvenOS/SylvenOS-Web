@@ -17,44 +17,44 @@ export default function ContributorRoles() {
     {
       title: "Founder",
       level: "01",
-      badge: "GENESIS NODE",
-      description: "Establishes foundational infrastructure, community governance, and strategic vector charts.",
+      badge: "Founder",
+      description: "Sets up the foundations, community rules and direction.",
       responsibilities: [
-        "Sets overarching system vision",
-        "Establishes organizational architecture",
-        "Orchestrates high-level engineering roadmaps"
+        "Sets the overall vision",
+        "Shapes how the organization works",
+        "Plans the roadmap"
       ],
       color: "var(--logo)",
     },
     {
       title: "Maintainers",
       level: "02",
-      badge: "GOVERNANCE LAYER",
-      description: "Oversees subsystem repositories, orchestrates releases, and guards architectural stability.",
+      badge: "Maintainer",
+      description: "Looks after repositories, releases and code quality.",
       responsibilities: [
         "Reviews and merges complex pull requests",
         "Guides and unblocks community contributors",
-        "Enforces codebase health and quality standards"
+        "Keeps the codebase healthy"
       ],
       color: "var(--info)",
     },
     {
       title: "Core Contributors",
       level: "03",
-      badge: "PRODUCTION ENGINE",
-      description: "Sustains high-frequency impacts across core modules, documentation tracks, and feature systems.",
+      badge: "Core",
+      description: "Contributes regularly to code, documentation and features.",
       responsibilities: [
-        "Drives structural feature developments",
-        "Triages complicated system issues",
-        "Mentors incoming community engineers"
+        "Leads larger features",
+        "Sorts out difficult issues",
+        "Mentors newcomers"
       ],
       color: "var(--accent)",
     },
     {
       title: "Contributors",
       level: "04",
-      badge: "ACTIVE MESH",
-      description: "The operational heart of the system, optimizing and patching components across the workspace.",
+      badge: "Active",
+      description: "Improves and fixes things across the projects.",
       responsibilities: [
         "Builds scoped components and feature modules",
         "Patches codebase bugs and software defects",
@@ -65,12 +65,12 @@ export default function ContributorRoles() {
     {
       title: "First-Time Contributors",
       level: "05",
-      badge: "INITIALIZED ROUTE",
-      description: "Engineers or creators executing their baseline commits inside our open ecosystem.",
+      badge: "Starting out",
+      description: "Anyone making their first contribution.",
       responsibilities: [
         "Claims and addresses entry-level 'good first issues'",
         "Fixes localization gaps or documentation typos",
-        "Learns our specific pipeline integration flows"
+        "Learns how we review and merge changes"
       ],
       color: "var(--warning)",
     },
@@ -111,7 +111,7 @@ export default function ContributorRoles() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--info)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]"
           >
-            Organizational Pipeline
+            Roles
           </m.span>
           
           <m.h2
@@ -121,7 +121,7 @@ export default function ContributorRoles() {
             transition={{ delay: 0.08 }}
             className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-6"
           >
-            Ecosystem Progression Path
+            How you can grow
           </m.h2>
           
           <m.p
@@ -131,7 +131,7 @@ export default function ContributorRoles() {
             transition={{ delay: 0.16 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Our community infrastructure features clear, direct advancement tracks. Understand operational tiers, map structural expectations, and visualize your integration trajectory.
+            Each role has clear responsibilities, so you know what to expect and what comes next.
           </m.p>
         </div>
 
@@ -163,7 +163,7 @@ export default function ContributorRoles() {
                   {/* Central Progression Flow Hub Anchor Point */}
                   <div className="absolute left-[17px] md:left-1/2 w-9 h-9 -translate-x-1/2 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md flex items-center justify-center z-20 shadow-[var(--shadow-sm)] transition-colors duration-300 group">
                     <div 
-                      className="w-2.5 h-2.5 rounded-full animate-pulse"
+                      className="w-2.5 h-2.5 rounded-full "
                       style={{ backgroundColor: role.color }}
                     />
                   </div>
@@ -186,7 +186,7 @@ export default function ContributorRoles() {
                           {role.badge}
                         </span>
                         <span className="font-mono text-xs font-bold text-[var(--disabled)]">
-                          LVL_0{role.level}
+                          Level {role.level}
                         </span>
                       </div>
 
@@ -231,7 +231,7 @@ export default function ContributorRoles() {
         >
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--disabled)] uppercase tracking-widest select-none">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)]" />
-            Ecosystem Matrix Hierarchy Operational // All Routes Open For Onboarding
+            Every role is open to newcomers over time
           </div>
         </m.div>
 

@@ -40,7 +40,7 @@ export default function WhoWeAre() {
               viewport={{ once: true }}
               className="self-start text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6"
             >
-              Identity
+              About us
             </m.span>
 
             <m.h2
@@ -82,17 +82,17 @@ export default function WhoWeAre() {
             {[
               {
                 title: "Practical Codebases",
-                desc: "No sandbox exercises. We construct real tools designed for active deployment and production environments.",
+                desc: "No toy exercises. We build tools people can actually deploy.",
                 color: "var(--info)"
               },
               {
                 title: "Radical Knowledge Sharing",
-                desc: "We ensure context is never siloed. Peer documentation and architectural reviews form our structural baseline.",
+                desc: "Knowledge is shared through documentation and code review.",
                 color: "var(--logo)"
               },
               {
                 title: "Ecosystem Mentorship",
-                desc: "Senior and junior engineers collaborate directly, breaking down technical isolation through structured support.",
+                desc: "Experienced and new engineers work side by side.",
                 color: "var(--accent)"
               }
             ].map((value, idx) => (

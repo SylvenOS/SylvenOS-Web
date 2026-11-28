@@ -31,7 +31,7 @@ export default function CoreValues() {
     {
       title: "Learn",
       description: "Every project should teach something.",
-      tag: "01 // Growth",
+      tag: "Growth",
       color: "var(--info)",
       glow: "0 4px 24px rgba(56, 189, 248, 0.15)",
       icon: (
@@ -44,7 +44,7 @@ export default function CoreValues() {
     {
       title: "Build",
       description: "Real software creates real experience.",
-      tag: "02 // Execution",
+      tag: "Practice",
       color: "var(--accent)",
       glow: "var(--glow-primary)",
       icon: (
@@ -58,7 +58,7 @@ export default function CoreValues() {
     {
       title: "Educate",
       description: "Knowledge grows when it is shared.",
-      tag: "03 // Mentorship",
+      tag: "Mentorship",
       color: "var(--logo)",
       glow: "var(--glow-logo)",
       icon: (
@@ -72,7 +72,7 @@ export default function CoreValues() {
     {
       title: "Collaborate",
       description: "Great software is built together.",
-      tag: "04 // Synergy",
+      tag: "Teamwork",
       color: "var(--success)",
       glow: "0 4px 24px rgba(52, 211, 153, 0.15)",
       icon: (
@@ -87,7 +87,7 @@ export default function CoreValues() {
     {
       title: "Transparency",
       description: "Open discussions. Open decisions. Open code.",
-      tag: "05 // Integrity",
+      tag: "Honesty",
       color: "var(--warning)",
       glow: "0 4px 24px rgba(251, 191, 36, 0.15)",
       icon: (
@@ -100,7 +100,7 @@ export default function CoreValues() {
     {
       title: "Consistency",
       description: "Small contributions every day create lasting impact.",
-      tag: "06 // Velocity",
+      tag: "Habit",
       color: "var(--border)",
       glow: "0 4px 24px rgba(179, 207, 229, 0.15)",
       icon: (
@@ -134,7 +134,7 @@ export default function CoreValues() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Operating Principles
+            Our principles
           </m.span>
           
           <m.h2
@@ -154,7 +154,7 @@ export default function CoreValues() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            The immutable foundation of our ecosystem. These pillars govern how we write code, handle collaboration, and sustain the community framework.
+            These shape how we write code, work together and look after the community.
           </m.p>
         </div>
 

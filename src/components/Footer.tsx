@@ -37,8 +37,7 @@ export default function Footer() {
             <span>Sylven OS</span>
           </Link>
           <p className="text-sm leading-relaxed max-w-sm">
-            A global, community-driven ecosystem empowering developers to learn,
-            build, and scale meaningful open-source software together.
+            A worldwide community where developers learn, build and share open-source software.
           </p>
 
           {/* Enhanced Interactive Social Row */}
@@ -189,7 +188,7 @@ export default function Footer() {
             <span>© {currentYear} Sylven OS • Built with</span>
             <Heart
               size={12}
-              className="text-red-500 fill-red-500 animate-pulse"
+              className="text-red-500 fill-red-500 "
             />
             <span>To Learn. To Build. To Educate.</span>
           </div>

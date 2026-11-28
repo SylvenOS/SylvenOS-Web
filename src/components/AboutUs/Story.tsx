@@ -52,7 +52,7 @@ export default function OurStory() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]"
           >
-            The Manifesto
+            Our story
           </m.span>
           
           <m.h2

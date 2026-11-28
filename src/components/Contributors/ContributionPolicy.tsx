@@ -25,7 +25,7 @@ export default function ContributionPhilosophy() {
       title: "Code",
       items: ["Backend", "Frontend", "Libraries"],
       color: "var(--accent)",
-      tag: "CORE_ENG // 01",
+      tag: "01",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -36,7 +36,7 @@ export default function ContributionPhilosophy() {
       title: "Documentation",
       items: ["Guides", "API Docs", "Tutorials"],
       color: "var(--info)",
-      tag: "CORE_ENG // 02",
+      tag: "02",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -47,7 +47,7 @@ export default function ContributionPhilosophy() {
       title: "Design",
       items: ["UI", "UX", "Graphics"],
       color: "var(--logo)",
-      tag: "CORE_ENG // 03",
+      tag: "03",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.344l2.122-2.122a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
@@ -58,7 +58,7 @@ export default function ContributionPhilosophy() {
       title: "Testing",
       items: ["QA", "Bug Reports", "Automation"],
       color: "var(--danger)",
-      tag: "CORE_ENG // 04",
+      tag: "04",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -69,7 +69,7 @@ export default function ContributionPhilosophy() {
       title: "Community",
       items: ["Support", "Discussions", "Mentorship"],
       color: "var(--success)",
-      tag: "CORE_ENG // 05",
+      tag: "05",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -80,7 +80,7 @@ export default function ContributionPhilosophy() {
       title: "Content",
       items: ["Articles", "Videos", "Tutorials"],
       color: "var(--warning)",
-      tag: "CORE_ENG // 06",
+      tag: "06",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
@@ -128,7 +128,7 @@ export default function ContributionPhilosophy() {
             transition={{ delay: 0.16 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed max-w-2xl mx-auto"
           >
-            Many people think contribution strictly equals coding lines. We diverge from that perspective entirely. Whether you write code, improve documentation, design interfaces, test features, report bugs, or help other contributors, you&apos;re helping Sylven OS grow.
+            Many people think contribution strictly equals coding lines. We don&apos;t. Whether you write code, improve documentation, design interfaces, test features, report bugs, or help other contributors, you&apos;re helping Sylven OS grow.
           </m.p>
         </div>
 
@@ -194,8 +194,8 @@ export default function ContributionPhilosophy() {
           className="mt-16 text-center"
         >
           <div className="inline-flex items-center gap-2.5 font-mono text-xs text-[var(--disabled)] uppercase tracking-widest select-none">
-            <span className="w-1 h-1 rounded-full bg-[var(--logo)] animate-ping" />
-            Ecosystem Strategy Layer: Multi-channel integration functional
+            <span className="w-1 h-1 rounded-full bg-[var(--logo)] " />
+            Code and non-code work both count
           </div>
         </m.div>
 

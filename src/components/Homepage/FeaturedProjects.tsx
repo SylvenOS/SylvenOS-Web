@@ -139,7 +139,7 @@ export default function FeaturedProjects() {
               <div className="text-right">
                 <span className="text-[var(--disabled)] uppercase block text-xs tracking-wider mb-0.5">Status</span>
                 <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: project.statusColor }}>
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: project.statusColor }} />
+                  <span className="w-1.5 h-1.5 rounded-full " style={{ backgroundColor: project.statusColor }} />
                   {project.status}
                 </span>
               </div>

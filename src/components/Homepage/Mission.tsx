@@ -77,7 +77,7 @@ export default function Pillars() {
               Mission
             </h3>
             <p className="text-base leading-relaxed text-[var(--subtitle)] mb-8">
-              We create an inclusive open-source ecosystem where developers break out of isolation to learn by building practical software together. By bridging the gap between theory and production, we empower engineers to accelerate their careers through raw collective execution.
+              We run an open community where developers learn by building useful software together, closing the gap between theory and real work.
             </p>
 
             {/* Divider */}
@@ -139,7 +139,7 @@ export default function Pillars() {
               Vision
             </h3>
             <p className="text-base leading-relaxed text-[var(--subtitle)] mb-8">
-              To become one of the world&apos;s most respected open-source communities focused on structural engineering education. We aim to reshape software mentorship, transforming decentralized code contributions into an accessible pipeline for global engineering talent.
+              To become one of the world&apos;s most respected open-source communities for learning engineering, where contributing is a way into the profession for people anywhere.
             </p>
 
             {/* Divider */}
@@ -155,7 +155,7 @@ export default function Pillars() {
               {[
                 "A global decentralized community of builders",
                 "Open engineering knowledge accessible to everyone",
-                "Sustainable tools that create real operational impact",
+                "Tools that last and are genuinely useful",
               ].map((text, index) => (
                 <m.li
                   custom={index}

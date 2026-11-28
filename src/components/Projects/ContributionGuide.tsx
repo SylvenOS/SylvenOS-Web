@@ -89,7 +89,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     id: "review-merge",
     stepNumber: "10",
     title: "Review & Merge",
-    description: "Maintainers review your contribution. After community feedback, required approval, and passing CI check matrices, your PR is safely merged into the main branch."
+    description: "Maintainers review your contribution. After community feedback, required approval, and passing CI checks, your PR is safely merged into the main branch."
   }
 ];
 

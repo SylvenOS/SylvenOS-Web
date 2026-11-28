@@ -63,7 +63,7 @@ export default function EcosystemRoadmap() {
           Ecosystem Roadmap
         </h2>
         <p className="text-base md:text-lg text-[var(--subtitle)] mt-3 max-w-xl">
-          A transparent look at our development trajectory. We map our vision clearly so every contributor knows where we are headed.
+          Where the project is heading, so every contributor knows the plan.
         </p>
       </div>
 
@@ -137,7 +137,7 @@ export default function EcosystemRoadmap() {
 
             {/* Bottom Status Panel for Desktop Matrix Alignment */}
             <div className="mt-8 pt-4 border-t border-[var(--card-border)]/30 hidden lg:flex items-center justify-between text-xs font-mono">
-              <span className="text-[var(--disabled)] uppercase tracking-wider">Status Layer</span>
+              <span className="text-[var(--disabled)] uppercase tracking-wider">Status</span>
               <span className="font-semibold uppercase tracking-wider" style={{ color: item.statusColor }}>
                 {item.status}
               </span>

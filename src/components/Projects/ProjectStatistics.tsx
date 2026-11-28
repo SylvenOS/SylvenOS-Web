@@ -41,25 +41,25 @@ export default function ProjectStatistics({
     {
       label: "Projects",
       value: projectCount,
-      description: "Active high-level initiatives initialized.",
+      description: "Projects listed in our registry.",
       color: "var(--accent)",
-      meta: "INITIALIZED",
+      meta: "REGISTRY",
     },
     {
       label: "Repositories",
       value: repoCount,
-      description: "Public codebases tracked live via Octokit.",
+      description: "Public repositories on GitHub.",
       color: "var(--info)",
-      meta: "GIT • HEAD",
+      meta: "GITHUB",
     },
     {
       label: "Contributors",
       value: contributorCount,
       description: contributorCount === 0 
         ? "Be the very first to leave a mark on our repositories." 
-        : "Unique developers actively driving ecosystem code expansion.",
+        : "People who have committed to our repositories.",
       color: "var(--logo)",
-      meta: "GENESIS • MESH_NODES",
+      meta: "COMMITTERS",
       highlight: contributorCount === 0, // Pulse callout if still empty
     },
   ];
@@ -83,7 +83,7 @@ export default function ProjectStatistics({
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Real-Time Telemetry
+            Live from GitHub
           </m.span>
           
           <m.h2
@@ -103,7 +103,7 @@ export default function ProjectStatistics({
             transition={{ delay: 0.2 }}
             className="text-sm md:text-base text-[var(--subtitle)] leading-relaxed"
           >
-            No padded marketing metrics. No faked engagement logs. Fueled directly by GitHub metadata—we transparently track our platform growth.
+            These numbers come directly from GitHub.
           </m.p>
         </div>
 
@@ -135,7 +135,7 @@ export default function ProjectStatistics({
                   </span>
                   {metric.highlight && (
                     <span className="flex h-2 w-2 relative">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--logo)] opacity-75" />
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--logo)] opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--logo)]" />
                     </span>
                   )}
@@ -166,12 +166,12 @@ export default function ProjectStatistics({
           transition={{ delay: 0.4 }}
           className="p-4 rounded-[var(--radius-sm)] border border-dashed border-[var(--border)] bg-[var(--glass)] text-center max-w-xl mx-auto flex items-center justify-center gap-3"
         >
-          <span className="flex h-2 w-2 shrink-0 rounded-full bg-[var(--success)] animate-pulse" />
+          <span className="flex h-2 w-2 shrink-0 rounded-full bg-[var(--success)] " />
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--heading)]">
-            Growing Every Week
+            Still growing
           </span>
           <span className="text-xs text-[var(--subtitle)] border-l border-[var(--card-border)] pl-3">
-            Watch the infrastructure expand step-by-step.
+            New projects appear here automatically.
           </span>
         </m.div>
 

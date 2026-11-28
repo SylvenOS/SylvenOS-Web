@@ -55,7 +55,7 @@ export default function OurMission() {
                 variants={textVariants}
                 className="self-start text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6"
               >
-                Core Directives
+                What drives us
               </m.span>
 
               <m.h2
@@ -67,7 +67,7 @@ export default function OurMission() {
 
               <m.p
                 variants={textVariants}
-                className="text-lg md:text-2xl text-[var(--body)] font-medium leading-relaxed tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[var(--heading)] via-[var(--body)] to-[var(--subtitle)]"
+                className="text-lg md:text-2xl text-[var(--body)] font-medium leading-relaxed tracking-wide text-[var(--heading)]"
               >
                 To create an open-source ecosystem where developers from every background can learn through building meaningful software, collaborate with others, and freely share knowledge with the community.
               </m.p>
@@ -90,7 +90,7 @@ export default function OurMission() {
                 <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" className="w-4/5 h-4/5 text-[var(--accent)]">
                   {/* Central Source Node */}
                   <circle cx="50" cy="50" r="5" fill="var(--logo)" className="shadow-[var(--glow-logo)]" />
-                  <circle cx="50" cy="50" r="12" stroke="var(--logo)" strokeWidth="1" fill="none" className="animate-ping opacity-20" style={{ animationDuration: '3s' }} />
+                  <circle cx="50" cy="50" r="12" stroke="var(--logo)" strokeWidth="1" fill="none" className="opacity-20" style={{ animationDuration: '3s' }} />
 
                   {/* Interconnected Growth Paths */}
                   <m.path
@@ -117,7 +117,7 @@ export default function OurMission() {
 
                 {/* Floating Metrics Badge Layer */}
                 <div className="absolute -bottom-2 -right-2 px-3 py-1 bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-sm)] text-xs font-mono tracking-widest text-[var(--success)] font-bold shadow-[var(--shadow-sm)] uppercase">
-                  Global Mesh
+                  Worldwide
                 </div>
               </m.div>
 

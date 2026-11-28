@@ -150,7 +150,7 @@ export default function ContributionAreas() {
           Find Your Fit in Our Ecosystem
         </h2>
         <p className="text-base md:text-lg text-[var(--subtitle)] mt-4 max-w-xl mx-auto">
-          Contributions extend far beyond the compiler. Choose an discipline that matches your core skills.
+          You can contribute in many ways besides code. Pick what matches your skills.
         </p>
       </div>
 

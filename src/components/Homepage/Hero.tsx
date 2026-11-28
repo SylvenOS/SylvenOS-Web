@@ -28,7 +28,7 @@ export default async function Hero() {
             <br />
             Build.
             <br />
-            <span className="text-gradient">Educate.</span>
+            <span className="text-[var(--accent)]">Educate.</span>
           </h1>
 
           <p className="mb-10 max-w-[52ch] text-base leading-[1.75] text-[var(--subtitle)] md:text-lg">

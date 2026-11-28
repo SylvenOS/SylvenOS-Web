@@ -73,28 +73,11 @@
       "repoUrl": "https://github.com/SylvenOS/Github-Studio",
       "docsUrl": "https://github.com/SylvenOS/Github-Studio#readme",
       "liveUrl": "https://githubstudio.sylvenos.com/",
-      "overview": "The Github-Studio module serves as a core infrastructure component within our ecosystem, engineered specifically to handle high-performance operations utilizing modern TypeScript paradigms with near-zero runtime overhead.",
-      "goals": [
-        "Optimize execution performance in TypeScript workloads",
-        "Expose clean, standardized API surfaces for developers",
-        "Expand test suite coverage past the 85% threshold"
-      ],
-      "features": [
-        "Modular runtime configuration settings",
-        "Asynchronous event loop tracking built in TypeScript",
-        "Comprehensive, structured logging and diagnostics out of the box"
-      ],
-      "architecture": [
-        {
-          "layer": "Application Layer",
-          "description": "Primary interfaces and application runtime executed via TypeScript."
-        },
-        {
-          "layer": "Utility Layer",
-          "description": "Localized schema parsing, safety validation, and process optimization modules."
-        }
-      ],
-      "contributionGuide": "We love open-source contributions! To get started on Github-Studio:\n\n1. Fork the repository and create a descriptive branch.\n2. Add your features, bug fixes, or enhancements.\n3. Open a Pull Request back to the master branch. All tests must pass prior to merge consideration.",
+      "overview": "Github-Studio is an open-source TypeScript project maintained by the Sylven OS community. See the repository README for details.",
+      "goals": [],
+      "features": [],
+      "architecture": [],
+      "contributionGuide": "We love open-source contributions! To get started on Github-Studio:\n\n1. Fork the repository and create a descriptive branch.\n2. Add your features, bug fixes, or enhancements.\n3. Open a Pull Request to the main branch. Tests must pass before it can be merged.",
       "currentProgress": {
         "percentage": 70,
         "phase": "Phase 2: Active Beta"
