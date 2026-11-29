@@ -32,7 +32,7 @@ export default function FeaturedProjects({
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="rise" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       <div
         className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full filter blur-[140px] opacity-[0.05] pointer-events-none"
         style={{

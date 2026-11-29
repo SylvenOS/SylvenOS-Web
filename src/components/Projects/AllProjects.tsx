@@ -69,7 +69,7 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
   }, [projects, searchQuery, selectedStatus, selectedTech, selectedDifficulty, sortBy]);
 
   return (
-    <section id="projects" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="rise" id="projects" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Header Segment */}

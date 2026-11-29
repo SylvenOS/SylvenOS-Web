@@ -1,14 +1,9 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function ContributionPhilosophy() {
-  const containerVariants:Variants = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.05 },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -90,7 +85,7 @@ export default function ContributionPhilosophy() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="swing" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
       
       {/* Hyper-Focused Peripheral Glow Array */}
       <div 
@@ -133,11 +128,9 @@ export default function ContributionPhilosophy() {
         </div>
 
         {/* 6-Card Philosophy Architecture Grid */}
-        <m.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+        <SlideScenes
+          mode="toss"
+          label="Ways to contribute"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"
         >
           {philosophyCards.map((card, idx) => (
@@ -183,7 +176,7 @@ export default function ContributionPhilosophy() {
               <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--card-border)] to-transparent mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
             </m.div>
           ))}
-        </m.div>
+        </SlideScenes>
 
         {/* Closing Synchronized Status Verification Text */}
         <m.div

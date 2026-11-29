@@ -438,7 +438,7 @@ export default function ProjectLifecycle() {
 
   return (
     // overflow-x-clip (not overflow-hidden) so the sticky pinned track still works.
-    <section className="relative py-16 md:py-28 overflow-x-clip text-[var(--text)]">
+    <section data-fx="zoom" data-no-depth className="relative py-16 md:py-28 overflow-x-clip text-[var(--text)]">
       <div className="px-6 md:px-[max(8%,calc((100%-80rem)/2))]">
         <div className="max-w-6xl mx-auto relative z-10">
           {/* Header Block */}

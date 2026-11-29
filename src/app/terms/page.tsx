@@ -17,7 +17,7 @@ export default function TermsPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
+    <main data-hero="rise" className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -35,7 +35,7 @@ export default function TermsPage() {
         <p className="text-sm text-[var(--disabled)] font-mono mb-12">Last updated: September 2026</p>
 
         <div className="space-y-10 text-[var(--subtitle)] leading-relaxed">
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Using this site</h2>
             <p>
               sylvenos.com is an informational and community website for the Sylven OS open-source
@@ -44,7 +44,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Live GitHub data</h2>
             <p>
               Project details, tech stacks, contributor rankings, and organization statistics shown here are
@@ -56,7 +56,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Open-source licensing</h2>
             <p>
               This website&apos;s own source code is open source, licensed under the{" "}
@@ -68,7 +68,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Community conduct</h2>
             <p>
               Participation in the Sylven OS community — on GitHub, Discord, or elsewhere — is governed by
@@ -79,7 +79,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Acceptable use</h2>
             <p>
               You agree not to misuse this site — including attempting to disrupt its availability, scrape it
@@ -87,7 +87,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Changes</h2>
             <p>
               We may update these terms as the site and community evolve. Continued use of the site after a
@@ -95,7 +95,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Contact</h2>
             <p>
               Questions about these terms can be sent to{" "}

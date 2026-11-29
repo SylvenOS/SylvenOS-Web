@@ -37,7 +37,7 @@ export default function DynamicCoreTeam({
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 border-t border-[var(--card-border)] overflow-hidden transition-colors duration-[var(--transition-normal)]">
+    <section data-fx="zoom" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 border-t border-[var(--card-border)] overflow-hidden transition-colors duration-[var(--transition-normal)]">
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Module Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">

@@ -1,5 +1,6 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function CommunityValues() {
@@ -64,13 +65,6 @@ export default function CommunityValues() {
     },
   ];
 
-  const containerVariants:Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 25 },
@@ -82,7 +76,7 @@ export default function CommunityValues() {
   };
 
   return (
-    <section aria-labelledby="values-title" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)]">
+    <section data-fx="swing" aria-labelledby="values-title" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)]">
 
       {/* Header Frame */}
       <div className="relative z-10 max-w-4xl mx-auto text-center mb-20">
@@ -98,11 +92,9 @@ export default function CommunityValues() {
       </div>
 
       {/* Symmetric 3x2 Matrix Layout */}
-      <m.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      <SlideScenes
+        mode="coverflow"
+        label="Community values"
         className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
       >
         {values.map((value, index) => (
@@ -127,7 +119,7 @@ export default function CommunityValues() {
             </p>
           </m.div>
         ))}
-      </m.div>
+      </SlideScenes>
     </section>
   );
 }

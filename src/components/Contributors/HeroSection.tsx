@@ -98,7 +98,7 @@ export default function HeroSection({ members = [] }: { members?: HeroMember[] }
   }));
 
   return (
-    <section className="relative min-h-[90vh] lg:min-h-screen px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 overflow-hidden text-[var(--text)] flex items-center">
+    <section data-hero="rise" className="relative min-h-[90vh] lg:min-h-screen px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 overflow-hidden text-[var(--text)] flex items-center">
       
       {/* Dynamic Deep Multi-layered Ambient Glow Vector */}
       <div 

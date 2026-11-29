@@ -10,7 +10,7 @@ export default async function Hero() {
   ]);
 
   return (
-    <section
+    <section data-hero="focus"
       aria-labelledby="hero-title"
       className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden px-6 pb-16 pt-32 md:px-[max(8%,calc((100%-80rem)/2))] lg:pb-20"
     >

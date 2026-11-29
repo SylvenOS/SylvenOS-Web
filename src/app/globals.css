@@ -175,12 +175,6 @@
     color-scheme: light;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -385,4 +379,148 @@ body::before {
 
 .surface-card:hover::before {
   opacity: 1;
+}
+
+/* Items can arrive from the side; clip them so the page never scrolls sideways.
+   `clip` (not `hidden`) keeps sticky positioning working inside these blocks. */
+[data-fx] {
+  overflow-x: clip;
+}
+
+/* Moving cards over drifting light would re-blur their backdrop every frame, which
+   stutters and can leave them unpainted. The blur is barely visible, so drop it. */
+[data-fx] [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* While an item is arriving, its own CSS transitions must not lag the scroll. */
+.cine-moving {
+  will-change: translate, scale, rotate;
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+
+/* ---- Horizontal scene cards ---- */
+.scene-slide {
+  display: flex;
+  min-height: min(300px, 48svh);
+}
+
+/* Solid underneath, so overlapping cards never show through each other. Content is
+   grouped in the middle instead of being pushed to the card's top and bottom. */
+.scene-slide > * {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center !important;
+  gap: 1.25rem;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 2rem !important;
+  overflow: hidden;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--card-border) !important;
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--scene-accent) 16%, transparent), transparent 60%),
+    var(--bg) !important;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.scene-slide > * > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.scene-slide[data-active] > * {
+  border-color: color-mix(in srgb, var(--scene-accent) 65%, transparent) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--scene-accent) 30%, transparent),
+    0 18px 50px color-mix(in srgb, var(--scene-accent) 20%, transparent);
+}
+
+/* A card on its own stage has room for larger type. */
+.scene-slide h3 {
+  font-size: 1.5rem !important;
+  line-height: 1.25;
+}
+
+.scene-slide p {
+  font-size: 1rem !important;
+  line-height: 1.65;
+}
+
+/* A large faint step number fills the spare corner of each card. */
+.scene-slide > * {
+  position: relative;
+}
+
+.scene-slide > *::after {
+  content: var(--scene-number);
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--scene-accent) 16%, transparent);
+  pointer-events: none;
+}
+
+/* One-card-at-a-time scenes: bigger type, and each with its own layout. */
+[data-scenes="deck"] .scene-slide > *,
+[data-scenes="flip"] .scene-slide > *,
+[data-scenes="parallax"] .scene-slide > *,
+[data-scenes="toss"] .scene-slide > *,
+[data-scenes="tunnel"] .scene-slide > * {
+  padding: 2.75rem !important;
+}
+
+[data-scenes="deck"] .scene-slide h3,
+[data-scenes="flip"] .scene-slide h3,
+[data-scenes="parallax"] .scene-slide h3,
+[data-scenes="toss"] .scene-slide h3,
+[data-scenes="tunnel"] .scene-slide h3 {
+  font-size: 2rem !important;
+}
+
+[data-scenes="deck"] .scene-slide p,
+[data-scenes="flip"] .scene-slide p,
+[data-scenes="parallax"] .scene-slide p,
+[data-scenes="toss"] .scene-slide p,
+[data-scenes="tunnel"] .scene-slide p {
+  font-size: 1.125rem !important;
+}
+
+/* Centred, like a title card. */
+[data-scenes="flip"] .scene-slide > *,
+[data-scenes="tunnel"] .scene-slide > * {
+  align-items: center;
+  text-align: center;
+}
+
+[data-scenes="flip"] .scene-slide > * > *,
+[data-scenes="tunnel"] .scene-slide > * > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* A bold accent edge. */
+[data-scenes="parallax"] .scene-slide > * {
+  border-left: 6px solid var(--scene-accent) !important;
+}
+
+/* A dashed inner frame, like a ticket. */
+[data-scenes="toss"] .scene-slide > * {
+  outline: 1px dashed color-mix(in srgb, var(--scene-accent) 40%, transparent);
+  outline-offset: -0.75rem;
+}
+
+
+/* Side-by-side cards are already full: no watermark to collide with their content. */
+:is([data-scenes="coverflow"], [data-scenes="timeline"], [data-scenes="wheel"], [data-scenes="wave"]) .scene-slide > *::after {
+  content: none;
 }

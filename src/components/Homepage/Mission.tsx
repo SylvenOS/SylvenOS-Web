@@ -33,7 +33,7 @@ export default function Pillars() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 bg-[var(--surface)]/10">
+    <section data-fx="split" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 bg-[var(--surface)]/10">
 
       {/* Global Section Header */}
       <div className="relative z-10 max-w-3xl mx-auto text-center mb-20">

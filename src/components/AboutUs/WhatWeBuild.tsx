@@ -1,17 +1,10 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function WhatWeBuild() {
   // Staggered grid container configuration
-  const gridVariants:Variants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 30 },
@@ -117,7 +110,7 @@ export default function WhatWeBuild() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="fan" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
 
       {/* Deep Central Structural Lighting Accent */}
       <div 
@@ -160,11 +153,9 @@ export default function WhatWeBuild() {
         </div>
 
         {/* 6-Category Modular Card Grid */}
-        <m.div
-          variants={gridVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
+        <SlideScenes
+          mode="parallax"
+          label="What we build"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"
         >
           {categories.map((cat, idx) => (
@@ -206,7 +197,7 @@ export default function WhatWeBuild() {
               <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--card-border)] to-transparent mt-6 group-hover:via-[var(--border)] transition-colors duration-[var(--transition-fast)]" />
             </m.div>
           ))}
-        </m.div>
+        </SlideScenes>
 
       </div>
     </section>

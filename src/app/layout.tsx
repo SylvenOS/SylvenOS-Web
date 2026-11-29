@@ -5,6 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import MotionProvider from "@/components/MotionProvider";
+import SmoothScroll from "@/components/SmoothScroll";
+import CardTilt from "@/components/CardTilt";
+import CinematicScroll from "@/components/CinematicScroll";
 import {
   SITE_URL,
   SITE_NAME,
@@ -112,6 +115,9 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         <MotionProvider>
+          <SmoothScroll />
+          <CardTilt />
+          <CinematicScroll />
           <a href="#main-content" className="skip-link">
             Skip to content
           </a>

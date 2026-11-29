@@ -31,7 +31,7 @@ export default function JoinTheMovement() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)] overflow-hidden flex items-center justify-center">
+    <section data-fx="curtain" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)] overflow-hidden flex items-center justify-center">
       
       {/* Hyper-Concentrated Core Ignition Glow behind text stack */}
       <div 

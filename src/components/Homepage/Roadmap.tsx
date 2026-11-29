@@ -1,5 +1,6 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function EcosystemRoadmap() {
@@ -34,13 +35,6 @@ export default function EcosystemRoadmap() {
     },
   ];
 
-  const containerVariants:Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 35 },
@@ -52,7 +46,7 @@ export default function EcosystemRoadmap() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)]">
+    <section data-fx="curtain" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)]">
 
       {/* Header Framework */}
       <div className="relative z-10 max-w-7xl mx-auto mb-24">
@@ -68,11 +62,9 @@ export default function EcosystemRoadmap() {
       </div>
 
       {/* 4-Column Linear Horizon Layout Grid */}
-      <m.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      <SlideScenes
+        mode="timeline"
+        label="Roadmap"
         className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
       >
         {/* Horizontal connecting track vector line for desktop viewports */}
@@ -144,7 +136,7 @@ export default function EcosystemRoadmap() {
             </div>
           </m.div>
         ))}
-      </m.div>
+      </SlideScenes>
     </section>
   );
 }

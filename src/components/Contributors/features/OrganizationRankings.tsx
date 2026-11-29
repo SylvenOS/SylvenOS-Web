@@ -23,7 +23,7 @@ export default function OrganizationRankings({ rankedContributors = [] }: Organi
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 transition-colors overflow-hidden duration-[var(--transition-normal)]">
+    <section data-fx="turn" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 transition-colors overflow-hidden duration-[var(--transition-normal)]">
       <div className="max-w-5xl mx-auto relative z-10">
         
         {/* Module Header Area using Typography Tokens */}

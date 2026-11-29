@@ -1,16 +1,10 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function WhySylvenOS() {
   // Stagger sequence for grid arrival
-  const gridContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
 
   // Smooth item scale-in animation
   const itemVariants:Variants = {
@@ -99,7 +93,7 @@ export default function WhySylvenOS() {
   ];
 
   return (
-    <section aria-labelledby="why-title" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="flip" aria-labelledby="why-title" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
 
       {/* Title Layout */}
       <div className="relative z-10 max-w-4xl mx-auto text-center mb-20">
@@ -115,11 +109,9 @@ export default function WhySylvenOS() {
       </div>
 
       {/* Balanced 3-Column Bento Grid */}
-      <m.div
-        variants={gridContainerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      <SlideScenes
+        mode="deck"
+        label="Why Sylven OS"
         className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
       >
         {features.map((item, index) => (
@@ -149,7 +141,7 @@ export default function WhySylvenOS() {
             <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--primary)]/0 to-transparent group-hover:via-[var(--primary)]/30 transition-all duration-[var(--transition-slow)]" />
           </m.div>
         ))}
-      </m.div>
+      </SlideScenes>
     </section>
   );
 }

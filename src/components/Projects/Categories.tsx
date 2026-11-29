@@ -1,17 +1,10 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function ProjectCategories() {
   // Stagger configurations for standard layout reveal
-  const containerVariants:Variants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 30 },
@@ -101,7 +94,7 @@ export default function ProjectCategories() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="fan" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
       {/* Background Spatial Structure Layout */}
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--card-border)_1px,transparent_1px)] bg-[size:100%_6rem] opacity-[0.02] pointer-events-none" />
 
@@ -146,11 +139,9 @@ export default function ProjectCategories() {
         </div>
 
         {/* Categories Layout Grid */}
-        <m.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
+        <SlideScenes
+          mode="wave"
+          label="Project categories"
           className="flex flex-wrap justify-center items-stretch gap-6 md:gap-8"
         >
           {categories.map((category, idx) => (
@@ -199,7 +190,7 @@ export default function ProjectCategories() {
 
             </m.div>
           ))}
-        </m.div>
+        </SlideScenes>
 
       </div>
     </section>

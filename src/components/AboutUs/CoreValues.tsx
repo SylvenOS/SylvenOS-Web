@@ -1,17 +1,10 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function CoreValues() {
   // Cascading grid container animation configuration
-  const gridVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
 
   const cardVariants: Variants = { 
   hidden: { opacity: 0, y: 20 },
@@ -112,7 +105,7 @@ export default function CoreValues() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="flip" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
 
       {/* Soft Structural Radial Glows */}
       <div 
@@ -159,11 +152,9 @@ export default function CoreValues() {
         </div>
 
         {/* Six-Card Layout Grid */}
-        <m.div
-          variants={gridVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
+        <SlideScenes
+          mode="flip"
+          label="Core values"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"
         >
           {values.map((item, idx) => (
@@ -205,7 +196,7 @@ export default function CoreValues() {
               <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--card-border)] to-transparent mt-8 group-hover:via-[var(--border)] transition-colors duration-[var(--transition-fast)]" />
             </m.div>
           ))}
-        </m.div>
+        </SlideScenes>
 
       </div>
     </section>

@@ -91,7 +91,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
+    <main data-hero="rise" className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
       <div className="max-w-4xl  mx-auto">
         
         {/* Navigation Breadcrumb */}
@@ -115,13 +115,13 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
           
           {/* Main detailed spec panels */}
           <div className="md:col-span-2 space-y-10">
-            <section>
+            <section data-fx="curtain">
               <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-3">Overview</h2>
               <p data-speakable className="text-base leading-relaxed text-[var(--subtitle)]">{project.overview}</p>
             </section>
 
             {project.features.length > 0 && (
-            <section>
+            <section data-fx="curtain">
               <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Features</h2>
               <ul className="space-y-3">
                 {project.features.map((feat, i) => (
@@ -134,7 +134,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
             )}
 
             {project.architecture.length > 0 && (
-            <section>
+            <section data-fx="curtain">
               <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Architecture</h2>
               <div className="space-y-4">
                 {project.architecture.map((layer, i) => (
