@@ -65,7 +65,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section data-hero="depth" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-hero="depth" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] pt-28 pb-16 md:py-28  overflow-hidden text-[var(--text)]">
       
       {/* Pristine Ambient Glow Fields */}
       <div 

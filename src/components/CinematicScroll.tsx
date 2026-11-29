@@ -56,7 +56,9 @@ const outermost = (list: HTMLElement[]) =>
 function findItems(root: HTMLElement) {
   const usable = (el: HTMLElement) =>
     !el.closest(OWN_MOTION) &&
-    !el.matches("h1, h2, svg, script, br, [data-scenes]") &&
+    !el.matches("h1, h2, svg, script, br, [data-scenes], button, input, select") &&
+    // Controls stay still: a tab strip or row of step dots must not move under the pointer.
+    !el.closest("[role='group']") &&
     !el.querySelector("h1, h2, [data-scenes]") &&
     el.offsetHeight > 12 &&
     el.offsetHeight < 760 &&
@@ -77,6 +79,13 @@ function findItems(root: HTMLElement) {
   if (!items.length) items = query("p, ul, h3");
   return items.slice(0, MAX_ITEMS);
 }
+
+/**
+ * Pages with a loading state hydrate after the layout does. Styling an element
+ * before React has claimed it causes a hydration mismatch, so wait for the mark
+ * React leaves on it. A block is claimed only after everything inside it.
+ */
+const isHydrated = (el: Element) => Object.keys(el).some((key) => key.startsWith("__reactProps$"));
 
 function clear(el: HTMLElement) {
   el.style.translate = el.style.scale = el.style.rotate = "";
@@ -177,6 +186,7 @@ export default function CinematicScroll() {
     const intros: Animation[] = [];
     let drawFrame = 0;
     let bindFrame = 0;
+    let retry = 0;
 
     const draw = () => {
       drawFrame = 0;
@@ -198,10 +208,15 @@ export default function CinematicScroll() {
     };
 
     const bind = () => {
+      // Hydration changes no markup, so nothing else would tell us to look again.
+      let waiting = false;
+      const ready = (el: HTMLElement) => isHydrated(el) || !(waiting = true);
+
       tracks.forEach((_track, el) => {
         if (!el.isConnected) tracks.delete(el);
       });
       document.querySelectorAll<HTMLElement>("[data-hero]").forEach((hero) => {
+        if (!ready(hero)) return;
         if (!introduced.has(hero) && hero.querySelector("h1")) {
           introduced.add(hero);
           intros.push(...playIntro(hero));
@@ -220,8 +235,13 @@ export default function CinematicScroll() {
           tracks.set(el, track);
         });
       });
-      document.querySelectorAll<HTMLElement>("[data-fx]").forEach((root) => sectionTracks(root, tracks));
+      document.querySelectorAll<HTMLElement>("[data-fx]").forEach((root) => {
+        if (ready(root)) sectionTracks(root, tracks);
+      });
       requestDraw();
+
+      window.clearTimeout(retry);
+      if (waiting) retry = window.setTimeout(bind, 150);
     };
 
     // Content streams in and changes with filters, so rebind when the DOM does.
@@ -244,6 +264,7 @@ export default function CinematicScroll() {
       window.removeEventListener("resize", remeasure);
       cancelAnimationFrame(drawFrame);
       cancelAnimationFrame(bindFrame);
+      window.clearTimeout(retry);
       intros.forEach((animation) => animation.cancel());
       tracks.forEach((_track, el) => clear(el));
     };

@@ -524,3 +524,9 @@ body::before {
 :is([data-scenes="coverflow"], [data-scenes="timeline"], [data-scenes="wheel"], [data-scenes="wave"]) .scene-slide > *::after {
   content: none;
 }
+
+/* Text pages have no side padding, so clipping would slice headings as they slide in. */
+[data-fx="read"] {
+  overflow-x: visible;
+}
+
