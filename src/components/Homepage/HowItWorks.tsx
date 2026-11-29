@@ -12,19 +12,19 @@ export default function HowItWorks() {
     },
     {
       title: "Choose Project",
-      description: "Explore the Sylven OS ecosystem to find an active repository matching your technical stack.",
+      description: "Browse our projects to find an active repository that matches your skills.",
       tag: "02",
       color: "var(--accent)",
     },
     {
       title: "Read Documentation",
-      description: "Review system architecture specs, local environment configurations, and styling guidelines.",
+      description: "Read how the project is built, how to run it and the style guide.",
       tag: "03",
       color: "var(--accent)",
     },
     {
       title: "Pick Issue",
-      description: "Claim an item from our curated issues tracker or propose a custom architectural feature.",
+      description: "Claim an open issue or suggest a feature.",
       tag: "04",
       color: "var(--info)",
     },
@@ -42,7 +42,7 @@ export default function HowItWorks() {
     },
     {
       title: "Become Contributor",
-      description: "Your code is officially merged into production. Your profile is added to the system roster.",
+      description: "Your code is officially merged into production. You're now a contributor.",
       tag: "07",
       color: "var(--success)",
       isFinal: true,
@@ -68,18 +68,18 @@ export default function HowItWorks() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="cascade" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
 
       {/* Title block */}
       <div className="relative z-10 max-w-4xl mx-auto mb-24">
         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-[var(--glass)] border border-[var(--card-border)] text-[var(--accent)] uppercase tracking-widest mb-4">
-          Contribution Pipeline
+          Contributing
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--heading)]">
           How It Works
         </h2>
         <p className="text-base md:text-lg text-[var(--subtitle)] mt-3 max-w-xl">
-          A clear, step-by-step track from checking out our repositories to landing your first production merge.
+          From browsing our repositories to getting your first pull request merged.
         </p>
       </div>
 

@@ -1,16 +1,10 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function WhySylvenOS() {
   // Stagger sequence for grid arrival
-  const gridContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
 
   // Smooth item scale-in animation
   const itemVariants:Variants = {
@@ -26,7 +20,7 @@ export default function WhySylvenOS() {
     {
       title: "Open Source",
       description: "Code, plans and decisions are public.",
-      tag: "CORE.01",
+      tag: "01",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="10" />
@@ -38,7 +32,7 @@ export default function WhySylvenOS() {
     {
       title: "Real Projects",
       description: "Production-grade work, not demos.",
-      tag: "CORE.02",
+      tag: "02",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="16 18 22 12 16 6" />
@@ -50,7 +44,7 @@ export default function WhySylvenOS() {
     {
       title: "Learn by Building",
       description: "Shipping teaches more than watching.",
-      tag: "CORE.03",
+      tag: "03",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
@@ -60,7 +54,7 @@ export default function WhySylvenOS() {
     {
       title: "Community Driven",
       description: "Everyone is welcome to contribute.",
-      tag: "CORE.04",
+      tag: "04",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -73,7 +67,7 @@ export default function WhySylvenOS() {
     {
       title: "Documentation First",
       description: "Every repo is written to teach.",
-      tag: "CORE.05",
+      tag: "05",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -87,7 +81,7 @@ export default function WhySylvenOS() {
     {
       title: "Long-term Growth",
       description: "Software built to be maintained.",
-      tag: "CORE.06",
+      tag: "06",
       icon: (
         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -99,7 +93,7 @@ export default function WhySylvenOS() {
   ];
 
   return (
-    <section aria-labelledby="why-title" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="flip" aria-labelledby="why-title" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
 
       {/* Title Layout */}
       <div className="relative z-10 max-w-4xl mx-auto text-center mb-20">
@@ -115,11 +109,9 @@ export default function WhySylvenOS() {
       </div>
 
       {/* Balanced 3-Column Bento Grid */}
-      <m.div
-        variants={gridContainerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      <SlideScenes
+        mode="deck"
+        label="Why Sylven OS"
         className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
       >
         {features.map((item, index) => (
@@ -149,7 +141,7 @@ export default function WhySylvenOS() {
             <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--primary)]/0 to-transparent group-hover:via-[var(--primary)]/30 transition-all duration-[var(--transition-slow)]" />
           </m.div>
         ))}
-      </m.div>
+      </SlideScenes>
     </section>
   );
 }

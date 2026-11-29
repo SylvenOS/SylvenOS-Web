@@ -59,7 +59,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="scroll-mt-28">
+    <section data-fx="read" aria-labelledby={id} className="scroll-mt-28">
       <h2
         id={id}
         className="mb-4 text-2xl font-bold tracking-tight text-[var(--heading)] md:text-3xl"
@@ -83,7 +83,7 @@ export default function ContributingPage() {
   ]);
 
   return (
-    <main className="min-h-screen px-6 py-28 md:px-[max(8%,calc((100%-80rem)/2))] md:py-32">
+    <main data-hero="rise" className="min-h-screen px-6 py-28 md:px-[max(8%,calc((100%-80rem)/2))] md:py-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

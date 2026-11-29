@@ -278,7 +278,7 @@ export function projectJsonLd(project: {
       name: project.name,
       description: project.description,
       url: pageUrl,
-      image: project.avatarUrl,
+      image: project.avatarUrl.startsWith("/") ? absoluteUrl(project.avatarUrl) : project.avatarUrl,
       codeRepository: project.repoUrl,
       programmingLanguage: project.language,
       keywords: project.techStack.join(", "),

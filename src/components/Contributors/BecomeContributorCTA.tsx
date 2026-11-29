@@ -21,7 +21,7 @@ export default function BecomeContributorCTA() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="curtain" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       
       {/* High-Impact Dynamic Radial Light Burst */}
       <div 
@@ -49,7 +49,7 @@ export default function BecomeContributorCTA() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-6 shadow-[var(--shadow-sm)]"
           >
-            Initialization Gateway
+            Get involved
           </m.span>
 
           {/* Core Title */}

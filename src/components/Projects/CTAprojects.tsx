@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function StartContributingCTA() {
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="iris" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       
 
       <div className="max-w-4xl mx-auto relative z-10 text-center flex flex-col items-center">

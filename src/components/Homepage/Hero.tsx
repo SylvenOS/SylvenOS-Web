@@ -1,13 +1,16 @@
-import { getGithubStats } from "@/lib/github";
+import { getAllProjects, getGithubStats } from "@/lib/github";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { HeroMetrics, ProfileCard } from "./hero/index";
 
 export default async function Hero() {
   // Fetch data on the server
-  const stats = await getGithubStats();
+  const [stats, projects] = await Promise.all([
+    getGithubStats(),
+    getAllProjects("sylvenos"),
+  ]);
 
   return (
-    <section
+    <section data-hero="focus"
       aria-labelledby="hero-title"
       className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden px-6 pb-16 pt-32 md:px-[max(8%,calc((100%-80rem)/2))] lg:pb-20"
     >
@@ -25,7 +28,7 @@ export default async function Hero() {
             <br />
             Build.
             <br />
-            <span className="text-gradient">Educate.</span>
+            <span className="text-[var(--accent)]">Educate.</span>
           </h1>
 
           <p className="mb-10 max-w-[52ch] text-base leading-[1.75] text-[var(--subtitle)] md:text-lg">
@@ -47,7 +50,11 @@ export default async function Hero() {
       </div>
 
       {/* Bottom Section: server data */}
-      <HeroMetrics repos={stats.repos} contributors={stats.contributors} />
+      <HeroMetrics
+        projects={projects.length}
+        repos={stats.repos}
+        contributors={stats.contributors}
+      />
     </section>
   );
 }

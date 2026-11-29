@@ -1,17 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { m, AnimatePresence } from "motion/react";
-
-interface WorkflowStep {
-  id: string;
-  stepNumber: string;
-  title: string;
-  command?: string;
-  description: string;
-  details?: string[];
-}
+import WorkflowRunbook, { type WorkflowPhase } from "./WorkflowRunbook";
 
 interface ResourceNode {
   title: string;
@@ -23,74 +13,81 @@ interface ResourceNode {
 
 const projectRepo = "https://github.com/SylvenOS/SylvenOS-Web";
 
-const WORKFLOW_STEPS: WorkflowStep[] = [
+const WORKFLOW_PHASES: WorkflowPhase[] = [
   {
-    id: "fork",
-    stepNumber: "01",
-    title: "Fork Repository",
-    description: "Create your own copy of the project under your GitHub account to serve as your personal remote workspace."
+    name: "Set up",
+    steps: [
+      {
+        id: "fork",
+        title: "Fork Repository",
+        description: "Create your own copy of the project under your GitHub account to serve as your personal remote workspace.",
+        link: { label: "Fork on GitHub", href: `${projectRepo}/fork` }
+      },
+      {
+        id: "clone",
+        title: "Clone Repository",
+        command: "git clone https://github.com/your-username/SylvenOS-Web.git\ncd SylvenOS-Web",
+        description: "Clone your fork to your local machine so you can develop and test changes safely."
+      },
+      {
+        id: "dependencies",
+        title: "Install Dependencies",
+        command: "npm install\n# or\npnpm install",
+        description: "Install all necessary project development dependencies to configure your local runtime environment correctly."
+      },
+      {
+        id: "dev-server",
+        title: "Start Development Server",
+        command: "npm run dev",
+        description: "Verify everything builds correctly before making changes. The local application server should spin up cleanly without errors."
+      },
+    ],
   },
   {
-    id: "clone",
-    stepNumber: "02",
-    title: "Clone Repository",
-    command: "git clone https://github.com/your-username/sylven-os.git",
-    description: "Clone your fork to your local machine so you can develop and test changes safely."
+    name: "Build",
+    steps: [
+      {
+        id: "branch",
+        title: "Create Feature Branch",
+        command: "git checkout -b feat/improve-navbar",
+        description: "Isolate your changes into a dedicated feature branch. Keep your branch targets narrow and focused on a single task."
+      },
+      {
+        id: "implement",
+        title: "Implement Changes",
+        description: "Write clean, documented code following the project's coding standards. Ensure your work remains clear and organized."
+      },
+      {
+        id: "quality-checks",
+        title: "Run Quality Checks",
+        command: "npm run lint\nnpm run test\nnpm run build",
+        description: "Ensure all checks pass before pushing code upstream. Resolving formatting issues and test errors early protects project stability."
+      },
+    ],
   },
   {
-    id: "dependencies",
-    stepNumber: "03",
-    title: "Install Dependencies",
-    command: "npm install\n# or\npnpm install",
-    description: "Install all necessary project development dependencies to configure your local runtime environment correctly."
+    name: "Ship",
+    steps: [
+      {
+        id: "commit-push",
+        title: "Commit & Push",
+        command: "git add .\ngit commit -m \"feat: changes you made\"\ngit push origin feat/improve-navbar",
+        description: "Push your branch to GitHub and prepare to open a Pull Request describing what you changed and why."
+      },
+      {
+        id: "open-pr",
+        title: "Open Pull Request",
+        description: "Navigate to the main repository and initialize your PR. Fill out the submission template carefully by detailing:",
+        details: ["The problem being addressed", "Your technical solution approach", "Visual screenshots or recordings", "Testing steps performed locally"],
+        link: { label: "Open a pull request", href: `${projectRepo}/compare` }
+      },
+      {
+        id: "review-merge",
+        title: "Review & Merge",
+        description: "Maintainers review your contribution. After community feedback, required approval, and passing CI checks, your PR is safely merged into the main branch."
+      }
+    ],
   },
-  {
-    id: "dev-server",
-    stepNumber: "04",
-    title: "Start Development Server",
-    command: "npm run dev",
-    description: "Verify everything builds correctly before making changes. The local application server should spin up cleanly without errors."
-  },
-  {
-    id: "branch",
-    stepNumber: "05",
-    title: "Create Feature Branch",
-    command: "git checkout -b feat/improve-navbar",
-    description: "Isolate your changes into a dedicated feature branch. Keep your branch targets narrow and focused on a single task."
-  },
-  {
-    id: "implement",
-    stepNumber: "06",
-    title: "Implement Changes",
-    description: "Write clean, documented code following the project's coding standards. Ensure your work remains clear and organized."
-  },
-  {
-    id: "quality-checks",
-    stepNumber: "07",
-    title: "Run Quality Checks",
-    command: "npm run lint\nnpm run test\nnpm run build",
-    description: "Ensure all checks pass before pushing code upstream. Resolving formatting issues and test errors early protects project stability."
-  },
-  {
-    id: "commit-push",
-    stepNumber: "08",
-    title: "Commit & Push",
-    command: "git add .\ngit commit -m \"feat: changes you made\"\ngit push origin feat/improve-navbar",
-    description: "Push your branch to GitHub and prepare to open a Pull Request describing what you changed and why."
-  },
-  {
-    id: "open-pr",
-    stepNumber: "09",
-    title: "Open Pull Request",
-    description: "Navigate to the main repository and initialize your PR. Fill out the submission template carefully by detailing:",
-    details: ["The problem being addressed", "Your technical solution approach", "Visual screenshots or recordings", "Testing steps performed locally"]
-  },
-  {
-    id: "review-merge",
-    stepNumber: "10",
-    title: "Review & Merge",
-    description: "Maintainers review your contribution. After community feedback, required approval, and passing CI check matrices, your PR is safely merged into the main branch."
-  }
 ];
 
 const RESOURCE_NODES: ResourceNode[] = [
@@ -166,21 +163,8 @@ export function getGoodFirstIssueLink(repoUrl: string): string {
 }
 
 export default function ContributionGuide() {
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const [copied, setCopied] = useState<boolean>(false);
-
-  const handleCopy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy command:", err);
-    }
-  };
-
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="rise" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  text-[var(--text)]">
 
       <div className="max-w-6xl mx-auto relative z-10">
         
@@ -189,102 +173,12 @@ export default function ContributionGuide() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
             Contribute to Sylven OS
           </h2>
-          <p className="text-sm md:text-base text-[var(--subtitle)] font-normal leading-relaxed max-w-2xl">
+          <p className="text-sm md:text-base text-[var(--subtitle)] font-normal leading-relaxed max-w-2xl mx-auto">
             Help improve Sylven OS by fixing bugs, building features, improving documentation, or reviewing pull requests. Every contribution, large or small, helps move the project forward.
           </p>
         </div>
 
-        {/* 10-Stage Dynamic Runbook System */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-24">
-          
-          {/* Vertical Index Stepper Grid */}
-          <div className="lg:col-span-5 flex flex-col gap-1.5 w-full max-h-[500px] overflow-y-auto pr-2 scrollbar-thin">
-            {WORKFLOW_STEPS.map((step, idx) => {
-              const isSelected = idx === activeStep;
-              return (
-                <button
-                  key={step.id}
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    setActiveStep(idx);
-                    setCopied(false);
-                  }}
-                  className={`flex items-center justify-between p-3.5 rounded border text-left transition-all duration-150 cursor-pointer group ${
-                    isSelected 
-                      ? "bg-[var(--glass)] border-[var(--primary)] text-[var(--heading)] shadow-sm font-semibold" 
-                      : "bg-transparent border-[var(--card-border)] text-[var(--disabled)] hover:text-[var(--text)] hover:border-[var(--border)]"
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <span className={`font-mono text-xs ${isSelected ? "text-[var(--accent)] font-bold" : "text-[var(--muted)]"}`}>
-                      {step.stepNumber}
-                    </span>
-                    <span className="text-xs tracking-tight">
-                      {step.title}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Detailed Workspace Panel Block */}
-          <div className="lg:col-span-7 relative min-h-[380px] flex flex-col justify-between p-8 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] shadow-md overflow-hidden">
-            <AnimatePresence mode="wait">
-              <m.div
-                key={activeStep}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.15 }}
-                className="flex flex-col justify-between h-full flex-1 w-full"
-              >
-                <div>
-                  <div className="flex justify-between items-center border-b border-[var(--card-border)] pb-4 mb-6">
-                    <span className="font-mono text-xs text-[var(--muted)] uppercase tracking-wider">
-                      Workflow Step / {WORKFLOW_STEPS[activeStep].stepNumber}
-                    </span>
-                    <span className="text-xs font-mono text-[var(--accent)] font-bold uppercase tracking-wider">
-                      Guide
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl md:text-2xl font-bold text-[var(--heading)] tracking-tight mb-4">
-                    {WORKFLOW_STEPS[activeStep].title}
-                  </h3>
-                  
-                  <p className="text-xs md:text-sm text-[var(--subtitle)] font-normal leading-relaxed mb-6">
-                    {WORKFLOW_STEPS[activeStep].description}
-                  </p>
-
-                  {/* Bulleted PR layout list mapping */}
-                  {WORKFLOW_STEPS[activeStep].details && (
-                    <ul className="list-disc list-inside space-y-1.5 text-xs text-[var(--subtitle)] pl-2 mb-6 font-medium">
-                      {WORKFLOW_STEPS[activeStep].details?.map((detail, i) => (
-                        <li key={i}>{detail}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                {/* Multiline Terminal Block Engine */}
-                {WORKFLOW_STEPS[activeStep].command && (
-                  <div 
-                    onClick={() => handleCopy(WORKFLOW_STEPS[activeStep].command!)}
-                    className="mt-auto rounded bg-zinc-900 dark:bg-black border border-zinc-800 p-4 font-mono text-xs text-zinc-100 relative group cursor-pointer hover:border-zinc-700 transition-colors overflow-x-auto select-none"
-                  >
-                    <span className={`absolute right-4 top-3.5 text-xs uppercase tracking-wider font-bold transition-colors ${copied ? "text-green-400" : "text-zinc-500 group-hover:text-[var(--accent)]"}`}>
-                      {copied ? "Copied" : "Click to Copy"}
-                    </span>
-                    <pre className="whitespace-pre font-mono text-zinc-300 leading-5">
-                      {WORKFLOW_STEPS[activeStep].command}
-                    </pre>
-                  </div>
-                )}
-              </m.div>
-            </AnimatePresence>
-          </div>
-        </div>
+        <WorkflowRunbook phases={WORKFLOW_PHASES} />
 
         {/* Community Reference Grid Matrix */}
         <div className="border-t border-[var(--card-border)] pt-16">

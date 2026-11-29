@@ -1,5 +1,6 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 interface RewardCard {
@@ -11,12 +12,6 @@ interface RewardCard {
 }
 
 export default function RecognitionRewards() {
-  const containerVariants:Variants = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.05 },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -30,8 +25,8 @@ export default function RecognitionRewards() {
   const rewards: RewardCard[] = [
     {
       title: "Contributor of the Month",
-      description: "Spotlighting exceptional multi-vector ecosystem impact over a standard 30-day deployment cycle.",
-      tag: "REWARD // TIER_01",
+      description: "For outstanding work over the past month.",
+      tag: "01",
       color: "var(--logo)",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -41,8 +36,8 @@ export default function RecognitionRewards() {
     },
     {
       title: "Milestone Badges",
-      description: "Commemorating structural lifetime telemetry thresholds, pull request counts, or continuous commit streaks.",
-      tag: "REWARD // TIER_02",
+      description: "For pull request milestones and contribution streaks.",
+      tag: "02",
       color: "var(--info)",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -52,8 +47,8 @@ export default function RecognitionRewards() {
     },
     {
       title: "Project Completion Awards",
-      description: "Issued upon the successful deployment or baseline resolution of core versioned epic roadmaps and architecture subsystems.",
-      tag: "REWARD // TIER_03",
+      description: "For helping ship a roadmap milestone.",
+      tag: "03",
       color: "var(--accent)",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -63,8 +58,8 @@ export default function RecognitionRewards() {
     },
     {
       title: "Documentation Champion",
-      description: "Recognizing technical authors updating reference guides, clarifying integration flows, and eliminating terminology debt.",
-      tag: "REWARD // TIER_04",
+      description: "For improving guides and making them clearer.",
+      tag: "04",
       color: "var(--success)",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -74,8 +69,8 @@ export default function RecognitionRewards() {
     },
     {
       title: "Bug Hunter",
-      description: "Awarded to security analysts and engineers triaging high-severity leaks, platform bottlenecks, or critical runtime anomalies.",
-      tag: "REWARD // TIER_05",
+      description: "For finding and fixing serious bugs and security problems.",
+      tag: "05",
       color: "var(--danger)",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -85,8 +80,8 @@ export default function RecognitionRewards() {
     },
     {
       title: "Community Mentor",
-      description: "Honoring core ecosystem guides dedicated to unblocking newcomers, hosting discussions, and reviewing inbound logic files.",
-      tag: "REWARD // TIER_06",
+      description: "For helping newcomers, hosting discussions and reviewing code.",
+      tag: "06",
       color: "var(--warning)",
       svgIcon: (
         <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -97,7 +92,7 @@ export default function RecognitionRewards() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="fan" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
       
       {/* Background Aura Accent Flare */}
       <div 
@@ -115,7 +110,7 @@ export default function RecognitionRewards() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--warning)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]"
           >
-            Gamification Strategy
+            Saying thanks
           </m.span>
           
           <m.h2
@@ -135,16 +130,14 @@ export default function RecognitionRewards() {
             transition={{ delay: 0.16 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Exceptional work deserves permanent registry status. We are designing native multi-tier incentive layers to validate structural, instructional, and community impact.
+            Good work should be noticed. We are planning ways to recognise code, teaching and community help.
           </m.p>
         </div>
 
         {/* 6-Card Architecture Grid Array */}
-        <m.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
+        <SlideScenes
+          mode="tunnel"
+          label="Recognition and rewards"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"
         >
           {rewards.map((reward, idx) => (
@@ -167,7 +160,7 @@ export default function RecognitionRewards() {
                   </div>
                   
                   {/* Highly Structured v1 Phase Tracker Badge */}
-                  <span className="font-mono text-xs tracking-widest font-bold text-[var(--warning)] px-2 py-0.5 bg-[var(--glass)] border border-[var(--card-border)] rounded shadow-inner animate-pulse">
+                  <span className="font-mono text-xs tracking-widest font-bold text-[var(--warning)] px-2 py-0.5 bg-[var(--glass)] border border-[var(--card-border)] rounded shadow-inner ">
                     COMING SOON
                   </span>
                 </div>
@@ -191,13 +184,13 @@ export default function RecognitionRewards() {
                   <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
-                  Pipeline Stacked
+                  Planned
                 </div>
               </div>
 
             </m.div>
           ))}
-        </m.div>
+        </SlideScenes>
 
         {/* Core Engine Status Verification Layer */}
         <m.div
@@ -209,7 +202,7 @@ export default function RecognitionRewards() {
         >
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--disabled)] uppercase tracking-widest">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--warning)]" />
-            V1 Framework Interface Loaded // Incentive Initialization Matrices Pending
+            Rewards are not live yet
           </div>
         </m.div>
 

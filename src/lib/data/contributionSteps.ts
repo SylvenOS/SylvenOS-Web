@@ -4,7 +4,7 @@
 export const CONTRIBUTION_STEPS = [
   {
     title: "Join",
-    description: "Hop into our ecosystem. Introduce yourself, state your core tech stack interest, and connect with the engineering group.",
+    description: "Join the community. Introduce yourself, say which technologies interest you, and meet the others.",
     badge: "Step 01",
     color: "var(--info)",
   },
@@ -46,7 +46,7 @@ export const CONTRIBUTION_STEPS = [
   },
   {
     title: "Become a Maintainer",
-    description: "As your contributions stack up, step into ecosystem leadership. Review incoming code, manage features, and mentor new arrivals.",
+    description: "As your contributions stack up, step into a lead role. Review incoming code, manage features, and mentor new arrivals.",
     badge: "Step 08",
     color: "var(--success)",
   },

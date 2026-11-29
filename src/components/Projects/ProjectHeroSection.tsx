@@ -65,7 +65,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-hero="depth" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] pt-28 pb-16 md:py-28  overflow-hidden text-[var(--text)]">
       
       {/* Pristine Ambient Glow Fields */}
       <div 
@@ -87,7 +87,7 @@ export default function HeroSection() {
               variants={textItemVariants}
               className="self-start text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6 shadow-[var(--shadow-sm)]"
             >
-              Ecosystem Index
+              Projects
             </m.span>
             
             <m.h1
@@ -95,7 +95,7 @@ export default function HeroSection() {
               className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--heading)] leading-[1.1] mb-6"
             >
               Explore Our <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--heading)] via-[var(--primary)] to-[var(--logo)]">
+              <span className="text-[var(--accent)]">
                 Projects
               </span>
             </m.h1>
@@ -224,25 +224,6 @@ export default function HeroSection() {
                   </m.div>
                 ))}
 
-                {/* Simulated Clean Figma-Style Live Collaborator Cursor */}
-                <m.div 
-                  initial={{ x: 200, y: 90 }}
-                  animate={{ 
-                    x: [200, 300, 160, 330, 200], 
-                    y: [90, 150, 250, 330, 90] 
-                  }}
-                  transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute pointer-events-none flex flex-col gap-1 items-start"
-                >
-                  {/* Modern Precision Arrow Cursor Vector */}
-                  <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0V13L4 9.5L8.5 14L10.5 12L6 7.5L11 6.5L0 0Z" fill="var(--primary)" />
-                  </svg>
-                  {/* Clean Operator Pill Name */}
-                  <div className="bg-[var(--primary)] text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap">
-                    open_source
-                  </div>
-                </m.div>
               </div>
             </m.div>
             

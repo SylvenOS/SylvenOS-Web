@@ -1,7 +1,8 @@
-import { localProjectRegistry } from "@/config/projectMetadata";
+import { localProjectRegistry, projectIcons } from "@/config/projectMetadata";
 import { Octokit } from "@octokit/rest";
 import { cachedOrFallback } from "@/lib/cache";
 import { githubFetch } from "@/lib/githubFetch";
+import { resolveFavicon } from "@/lib/favicon";
 
 // 1. Unified Octokit Initialization
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GITHUB_ACCESS_TOKEN;
@@ -48,28 +49,11 @@ function parseRepoTopics(topics: string[] = []) {
 
 function buildDefaultMetadata(repoName: string, primaryLanguage: string) {
   return {
-    overview: `The ${repoName} module serves as a core infrastructure component within our ecosystem, engineered specifically to handle high-performance operations utilizing modern ${primaryLanguage} paradigms with near-zero runtime overhead.`,
-    goals: [
-      `Optimize execution performance in ${primaryLanguage} workloads`,
-      `Expose clean, standardized API surfaces for developers`,
-      `Expand test suite coverage past the 85% threshold`,
-    ],
-    features: [
-      `Modular runtime configuration settings`,
-      `Asynchronous event loop tracking built in ${primaryLanguage}`,
-      `Comprehensive, structured logging and diagnostics out of the box`,
-    ],
-    architecture: [
-      {
-        layer: "Application Layer",
-        description: `Primary interfaces and application runtime executed via ${primaryLanguage}.`,
-      },
-      {
-        layer: "Utility Layer",
-        description: "Localized schema parsing, safety validation, and process optimization modules.",
-      },
-    ],
-    contributionGuide: `We love open-source contributions! To get started on ${repoName}:\n\n1. Fork the repository and create a descriptive branch.\n2. Add your features, bug fixes, or enhancements.\n3. Open a Pull Request back to the master branch. All tests must pass prior to merge consideration.`,
+    overview: `${repoName} is an open-source ${primaryLanguage} project maintained by the Sylven OS community. See the repository README for details.`,
+    goals: [] as string[],
+    features: [] as string[],
+    architecture: [] as { layer: string; description: string }[],
+    contributionGuide: `We love open-source contributions! To get started on ${repoName}:\n\n1. Fork the repository and create a descriptive branch.\n2. Add your features, bug fixes, or enhancements.\n3. Open a Pull Request to the main branch. Tests must pass before it can be merged.`,
   };
 }
 
@@ -182,7 +166,6 @@ async function fetchEcosystemStatsRaw(orgName: string) {
     return {
       repositories: repos.length,
       contributors: uniqueContributors.size,
-      projects: repos.length > 0 ? 1 : 0,
     };
   } catch (error) {
     console.error("Failed to aggregate GitHub telemetry:", error);
@@ -201,7 +184,7 @@ async function fetchFeaturedProjectsRaw(orgName: string) {
 
     const featuredRepos = repos.filter((repo) => repo.topics?.includes("featured")).slice(0, 6);
 
-    return featuredRepos.map((repo) => {
+    return await Promise.all(featuredRepos.map(async (repo) => {
       const { status, difficulty, techStack } = parseRepoTopics(repo.topics);
 
       const lastUpdated = repo.updated_at
@@ -215,17 +198,17 @@ async function fetchFeaturedProjectsRaw(orgName: string) {
       return {
         name: repo.name,
         description: repo.description || "No project description provided yet.",
-        avatarUrl: repo.owner.avatar_url,
+        avatarUrl: (await resolveFavicon(toLiveUrl(repo.homepage))) ?? repo.owner.avatar_url,
         status,
         difficulty,
         techStack: techStack.length > 0 ? techStack : ["TypeScript"],
         lastUpdated,
         openIssues: repo.open_issues_count || 0,
         repoUrl: repo.html_url,
-        docsUrl: repo.homepage || `${repo.html_url}/wiki`,
+        docsUrl: `${repo.html_url}#readme`,
         liveUrl: toLiveUrl(repo.homepage),
       };
-    });
+    }));
   } catch (error) {
     console.error("Failed to query GitHub repository structures:", error);
     throw error;
@@ -286,8 +269,8 @@ async function fetchAllProjectsRaw(orgName: string) {
         return {
           name: repo.name,
           slug: repoNameLower.replace(/[^a-z0-9]+/g, "-"),
-          description: repo.description || "System framework utility layer under development.",
-          avatarUrl: repo.owner.avatar_url,
+          description: repo.description || "No project description provided yet.",
+          avatarUrl: (await resolveFavicon(toLiveUrl(repo.homepage))) ?? repo.owner.avatar_url,
           status,
           difficulty,
           techStack: techStack.length > 0 ? techStack : [primaryLanguage],
@@ -299,7 +282,7 @@ async function fetchAllProjectsRaw(orgName: string) {
           createdAt: repo.created_at || new Date().toISOString(),
           updatedAt: repo.updated_at || new Date().toISOString(),
           repoUrl: repo.html_url,
-          docsUrl: repo.homepage || `${repo.html_url}/wiki`,
+          docsUrl: `${repo.html_url}#readme`,
           liveUrl: toLiveUrl(repo.homepage),
 
           overview: customData?.overview || defaultData.overview,
@@ -314,7 +297,7 @@ async function fetchAllProjectsRaw(orgName: string) {
               status === "Completed"
                 ? "Phase 3: Production Maintenance"
                 : status === "Planning"
-                ? "Phase 1: Architecture Blueprinting"
+                ? "Phase 1: Planning"
                 : "Phase 2: Active Beta",
           },
         };
@@ -361,24 +344,33 @@ export async function getEcosystemStats(orgName: string = DEFAULT_ORG_NAME) {
     () => fetchEcosystemStatsRaw(orgName),
     ["ecosystem-stats-v1", orgName],
     { revalidate: ONE_HOUR, tags: ["github-telemetry", `org-${orgName}`] },
-    { repositories: 1, contributors: 0, projects: 1 }
+    { repositories: 1, contributors: 0 }
   );
 }
 
+// Applied after the cache, so editing projectIcons takes effect without waiting
+// for cached GitHub data to expire.
+function withCustomIcon<T extends { name: string; avatarUrl: string }>(project: T): T {
+  const icon = projectIcons[project.name.toLowerCase()];
+  return icon ? { ...project, avatarUrl: icon } : project;
+}
+
 export async function getFeaturedProjects(orgName: string = DEFAULT_ORG_NAME) {
-  return cachedOrFallback(
+  const projects = await cachedOrFallback(
     () => fetchFeaturedProjectsRaw(orgName),
     ["featured-projects-v1", orgName],
     { revalidate: ONE_HOUR, tags: ["github-telemetry", "projects", `org-${orgName}`] },
     [] as Awaited<ReturnType<typeof fetchFeaturedProjectsRaw>>
   );
+  return projects.map(withCustomIcon);
 }
 
 export async function getAllProjects(orgName: string = DEFAULT_ORG_NAME) {
-  return cachedOrFallback(
+  const projects = await cachedOrFallback(
     () => fetchAllProjectsRaw(orgName),
     ["all-projects-v1", orgName],
     { revalidate: ONE_HOUR, tags: ["github-telemetry", "projects", `org-${orgName}`] },
     [] as Awaited<ReturnType<typeof fetchAllProjectsRaw>>
   );
+  return projects.map(withCustomIcon);
 }

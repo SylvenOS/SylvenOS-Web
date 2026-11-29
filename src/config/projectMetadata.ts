@@ -31,3 +31,11 @@ export const localProjectRegistry: Record<string, CustomMetadata> = {
   
   // Add more projects here matching their exact GitHub repository names (lowercase)
 };
+
+// Icons are picked up automatically from each project's live site favicon, with
+// the GitHub organization avatar as the fallback. Entries here override that.
+// Key = GitHub repository name in lowercase, value = a file in /public.
+export const projectIcons: Record<string, string> = {
+  // This website itself: a Worker fetching its own domain is unreliable.
+  "sylvenos-web": "/apple-icon.png",
+};

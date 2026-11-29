@@ -57,7 +57,7 @@ export default async function Page() {
       <ProjectStatistics
         repoCount={stats.repositories}
         contributorCount={stats.contributors}
-        projectCount={stats.projects}
+        projectCount={allProjects.length}
       />
       <ProjectCategories/>
       <ProjectExplorer projects={allProjects}/>

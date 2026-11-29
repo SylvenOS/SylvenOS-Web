@@ -15,7 +15,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-gray-500/15 bg-transparent text-[var(--muted)]">
+    <footer data-fx="rise" className="w-full border-t border-gray-500/15 bg-transparent text-[var(--muted)]">
       {/* Main Content Grid */}
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-16 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         {/* Column 1: Brand Pitch & Socials */}
@@ -37,8 +37,7 @@ export default function Footer() {
             <span>Sylven OS</span>
           </Link>
           <p className="text-sm leading-relaxed max-w-sm">
-            A global, community-driven ecosystem empowering developers to learn,
-            build, and scale meaningful open-source software together.
+            A worldwide community where developers learn, build and share open-source software.
           </p>
 
           {/* Enhanced Interactive Social Row */}
@@ -83,13 +82,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Column 2: Ecosystem Links */}
-        {/* Replace the Ecosystem, Resources, and Organization lists with this layout structure */}
+        {/* Column 2: Explore Links */}
+        {/* Replace the Explore, Resources, and Organization lists with this layout structure */}
 
-        {/* Example for Ecosystem Links */}
+        {/* Example for Explore Links */}
         <div className="flex flex-col gap-4">
           <h4 className="text-xs font-bold tracking-widest text-[var(--text)] uppercase opacity-70">
-            Ecosystem
+            Explore
           </h4>
           <ul className="flex flex-col text-sm list-none p-0 m-0">
             {[
@@ -189,7 +188,7 @@ export default function Footer() {
             <span>© {currentYear} Sylven OS • Built with</span>
             <Heart
               size={12}
-              className="text-red-500 fill-red-500 animate-pulse"
+              className="text-red-500 fill-red-500 "
             />
             <span>To Learn. To Build. To Educate.</span>
           </div>

@@ -98,7 +98,7 @@ export default function HeroSection({ members = [] }: { members?: HeroMember[] }
   }));
 
   return (
-    <section className="relative min-h-[90vh] lg:min-h-screen px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 overflow-hidden text-[var(--text)] flex items-center">
+    <section data-hero="rise" className="relative min-h-[90vh] lg:min-h-screen px-6 md:px-[max(8%,calc((100%-80rem)/2))] pt-28 pb-14 md:py-24 overflow-hidden text-[var(--text)] flex items-center">
       
       {/* Dynamic Deep Multi-layered Ambient Glow Vector */}
       <div 
@@ -123,14 +123,14 @@ export default function HeroSection({ members = [] }: { members?: HeroMember[] }
             variants={textItemVariants}
             className="self-start text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6 shadow-[var(--shadow-sm)]"
           >
-            Identity Matrix Initialization
+            Our contributors
           </m.span>
 
           <m.h1
             variants={textItemVariants}
             className="text-4xl md:text-6xl font-bold tracking-tight text-[var(--heading)] leading-[1.05] mb-6"
           >
-            Meet the People Behind <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--info)] via-[var(--primary)] to-[var(--logo)]">Sylven OS</span>
+            Meet the People Behind <span className="text-[var(--accent)]">Sylven OS</span>
           </m.h1>
 
           <m.p
@@ -153,8 +153,8 @@ export default function HeroSection({ members = [] }: { members?: HeroMember[] }
             variants={textItemVariants}
             className="mt-12 flex items-center gap-3 font-mono text-xs text-[var(--disabled)]"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
-            Ecosystem Core: 100% decentralized human-driven engineering
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] " />
+            Built by people, in the open
           </m.div>
         </m.div>
 
@@ -200,7 +200,7 @@ export default function HeroSection({ members = [] }: { members?: HeroMember[] }
             >
               {/* Outer Pulsing Indicator Aura ring */}
               <div 
-                className="absolute inset-[-6px] rounded-full opacity-0 group-hover/node:opacity-20 transition-opacity animate-ping pointer-events-none"
+                className="absolute inset-[-6px] rounded-full opacity-0 group-hover/node:opacity-20 transition-opacity pointer-events-none"
                 style={{ backgroundColor: node.color }}
               />
 
@@ -221,7 +221,7 @@ export default function HeroSection({ members = [] }: { members?: HeroMember[] }
 
           {/* Central Structural Coordinate Scope Label overlay */}
           <div className="absolute bottom-3 right-4 font-mono text-xs text-[var(--disabled)] tracking-widest uppercase select-none">
-            Ecosystem_Map // Cluster_09_Active
+            Community map
           </div>
         </m.div>
 

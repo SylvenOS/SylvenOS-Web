@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
+    <main data-hero="rise" className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
         <p className="text-sm text-[var(--disabled)] font-mono mb-12">Last updated: September 2026</p>
 
         <div className="space-y-10 text-[var(--subtitle)] leading-relaxed">
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Overview</h2>
             <p>
               Sylven OS (&ldquo;we&rdquo;, &ldquo;us&rdquo;) operates sylvenos.com as the public website for the
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Data we don&apos;t collect</h2>
             <p>
               This website has no sign-up forms, no contact forms, no cookies, and no third-party analytics
@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section id="cookies">
+          <section data-fx="read" id="cookies">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Local storage, not cookies</h2>
             <p>
               The only piece of state this site keeps on your device is your light/dark theme preference,
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">GitHub-sourced content</h2>
             <p>
               Project listings, contributor rankings, avatars, and organization statistics shown on this site
@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Hosting and technical logs</h2>
             <p>
               This site is hosted on Cloudflare&apos;s network. Like virtually any website, our hosting
@@ -90,7 +90,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Third-party links</h2>
             <p>
               This site links out to GitHub, Discord, X (Twitter), and LinkedIn. Each of those platforms has
@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Changes to this policy</h2>
             <p>
               If how this site handles data ever changes, this page will be updated accordingly. This is a
@@ -107,7 +107,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section data-fx="read">
             <h2 className="text-xl font-bold text-[var(--heading)] mb-3">Contact</h2>
             <p>
               Questions about this policy can be sent to{" "}

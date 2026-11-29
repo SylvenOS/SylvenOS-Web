@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getAllProjects } from "@/lib/github";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { absoluteUrl, SITE_NAME, projectJsonLd, webPageJsonLd } from "@/lib/seo";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE, projectJsonLd, webPageJsonLd } from "@/lib/seo";
 
 import { avatarSrc } from "@/lib/avatar";
 interface ProjectDetailsPageProps {
@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
 
   const title = `${project.name} — ${SITE_NAME} Project`;
   const description = project.description || project.overview;
+  // Social networks can't render SVG share images, so fall back to the site image.
+  const shareImage = /\.svg(\?|$)/i.test(project.avatarUrl) ? DEFAULT_OG_IMAGE.url : project.avatarUrl;
 
   return {
     title,
@@ -42,13 +44,13 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
       title,
       description,
       url: `/projects/${project.slug}`,
-      images: [{ url: project.avatarUrl }],
+      images: [{ url: shareImage }],
     },
     twitter: {
       card: "summary",
       title,
       description,
-      images: [project.avatarUrl],
+      images: [shareImage],
     },
   };
 }
@@ -89,13 +91,13 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
+    <main data-hero="rise" className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-24 px-6 md:px-[15%]">
       <div className="max-w-4xl  mx-auto">
         
         {/* Navigation Breadcrumb */}
         <div className="mb-8 font-mono text-xs">
           <Link href="/projects#projects" className="text-[var(--disabled)] hover:text-[var(--accent)] transition-colors">
-            ← BACK TO REGISTRY
+            ← Back to projects
           </Link>
         </div>
 
@@ -113,13 +115,14 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
           
           {/* Main detailed spec panels */}
           <div className="md:col-span-2 space-y-10">
-            <section>
-              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-3">Detailed Overview</h2>
+            <section data-fx="curtain">
+              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-3">Overview</h2>
               <p data-speakable className="text-base leading-relaxed text-[var(--subtitle)]">{project.overview}</p>
             </section>
 
-            <section>
-              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">System Features</h2>
+            {project.features.length > 0 && (
+            <section data-fx="curtain">
+              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Features</h2>
               <ul className="space-y-3">
                 {project.features.map((feat, i) => (
                   <li key={i} className="text-sm text-[var(--text)] flex gap-2">
@@ -128,9 +131,11 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 ))}
               </ul>
             </section>
+            )}
 
-            <section>
-              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Architecture Schema</h2>
+            {project.architecture.length > 0 && (
+            <section data-fx="curtain">
+              <h2 className="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-4">Architecture</h2>
               <div className="space-y-4">
                 {project.architecture.map((layer, i) => (
                   <div key={i} className="p-4 bg-[var(--card-bg)] border border-[var(--card-border)] rounded">
@@ -140,24 +145,25 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 ))}
               </div>
             </section>
+            )}
           </div>
 
           {/* Right hand metadata sidebar panel */}
           <div className="space-y-8 bg-[var(--card-bg)] border border-[var(--card-border)] p-6 rounded-[var(--radius-md)] h-fit">
             <div>
-              <h3 className="text-xs font-mono text-[var(--disabled)] uppercase mb-3">Status Metrics</h3>
+              <h3 className="text-xs font-mono text-[var(--disabled)] uppercase mb-3">Details</h3>
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex justify-between">
                   <span className="text-[var(--disabled)]">STATUS:</span>
                   <span className="font-bold text-green-400">{project.status}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[var(--disabled)]">DIFF:</span>
+                  <span className="text-[var(--disabled)]">LEVEL:</span>
                   <span className="font-bold">{project.difficulty}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--disabled)]">STARS:</span>
-                  <span className="font-bold">{project.stars} ⭐</span>
+                  <span className="font-bold">{project.stars}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--disabled)]">LICENSE:</span>
@@ -209,7 +215,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 rel="noopener noreferrer"
                 className="block text-center w-full py-2.5 rounded border border-[var(--card-border)] hover:bg-[var(--glass)] font-mono text-xs font-bold transition-all"
               >
-                Docs Website
+                Documentation
               </a>
             </div>
           </div>

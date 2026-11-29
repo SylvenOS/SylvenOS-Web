@@ -38,7 +38,7 @@ export default function HowCommunityWorks() {
   const steps = CONTRIBUTION_STEPS;
 
   return (
-    <section id="guide" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="cascade" id="guide" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       {/* Structural Ambient Background Flow Element */}
       <div 
         className="absolute bottom-0 right-10 w-[700px] h-[450px] rounded-full filter blur-[150px] opacity-[0.1] pointer-events-none"
@@ -55,7 +55,7 @@ export default function HowCommunityWorks() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Onboarding Pipeline
+            Getting started
           </m.span>
           
           <m.h2
@@ -75,7 +75,7 @@ export default function HowCommunityWorks() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            Wondering how to make your first contribution? We removed the guesswork with a transparent, clear track designed to take you from initial setup to core deployment lead.
+            Wondering how to make your first contribution? Here are the steps, from setting up to becoming a maintainer.
           </m.p>
         </div>
 
@@ -138,8 +138,8 @@ export default function HowCommunityWorks() {
           className="mt-16 text-center"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] border border-[var(--card-border)] bg-[var(--glass)] font-mono text-xs text-[var(--muted)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
-            Ecosystem open for public initialization branches.
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] " />
+            New contributors are welcome.
           </div>
         </m.div>
 

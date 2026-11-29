@@ -37,19 +37,19 @@ export default function DynamicCoreTeam({
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 border-t border-[var(--card-border)] overflow-hidden transition-colors duration-[var(--transition-normal)]">
+    <section data-fx="zoom" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 border-t border-[var(--card-border)] overflow-hidden transition-colors duration-[var(--transition-normal)]">
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Module Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono font-bold tracking-widest text-[var(--info)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4 shadow-[var(--shadow-sm)]">
-            Active Cluster Identities
+            The people
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
             Our Team
           </h2>
           <p className="text-sm md:text-base text-[var(--subtitle)] leading-relaxed">
             {orgDescription ||
-              "Verified operational nodes synced directly from the organization registry pipeline."}
+              "Listed from our GitHub organization."}
           </p>
         </div>
 

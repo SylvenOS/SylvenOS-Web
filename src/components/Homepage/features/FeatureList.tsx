@@ -39,7 +39,7 @@ export default function FeaturesList() {
   };
 
   return (
-    <section className="relative    text-(--text) ">
+    <section data-fx="turn" className="relative    text-(--text) ">
       {/* 3-Column Layout Grid */}
       <m.div
         variants={containerVariants}

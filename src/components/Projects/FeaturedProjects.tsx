@@ -32,7 +32,7 @@ export default function FeaturedProjects({
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="rise" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       <div
         className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full filter blur-[140px] opacity-[0.05] pointer-events-none"
         style={{
@@ -68,8 +68,7 @@ export default function FeaturedProjects({
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
             Explore core open-source components built by the community.
-            Filtered, optimized, and mapped directly out of our active
-            repository logs.
+            Pulled straight from our GitHub repositories.
           </m.p>
         </div>
 
@@ -193,7 +192,6 @@ export default function FeaturedProjects({
                           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[var(--radius-sm)] bg-[var(--primary)] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-[var(--shadow-sm)] hover:brightness-110 transition-all"
                         >
                           <span className="relative flex w-2 h-2" aria-hidden="true">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-70 animate-ping" />
                             <span className="relative inline-flex w-2 h-2 rounded-full bg-green-300" />
                           </span>
                           Live demo

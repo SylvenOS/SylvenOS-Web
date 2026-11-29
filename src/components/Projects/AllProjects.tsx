@@ -69,19 +69,19 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
   }, [projects, searchQuery, selectedStatus, selectedTech, selectedDifficulty, sortBy]);
 
   return (
-    <section id="projects" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="rise" id="projects" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Header Segment */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="eyebrow mb-4">
-            MESH_EXPLORER_V5
+            Browse
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--heading)] mb-4">
-            Ecosystem Registry
+            All projects
           </h2>
           <p className="text-sm md:text-base text-[var(--subtitle)] leading-relaxed">
-            Query, scope, and route directly into individual project parameters via repo links or specification files.
+            Search and filter our projects, then open the repository or read more.
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
                 className="w-full px-4 py-3 rounded-[var(--radius-sm)] bg-[var(--bg)] border border-[var(--card-border)] text-sm font-mono focus:outline-none focus:border-[var(--primary)] text-[var(--text)] transition-all appearance-none cursor-pointer"
               >
                 <option value="recently-updated">RECENTLY UPDATED</option>
-                <option value="newest">NEWEST ARCHITECTURES</option>
+                <option value="newest">NEWEST</option>
                 <option value="most-contributors">MOST CONTRIBUTORS</option>
                 <option value="alphabetical">ALPHABETICAL (A-Z)</option>
               </select>
@@ -117,7 +117,7 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-4 border-t border-[var(--card-border)] text-left">
             <div>
-              <span className="block font-mono text-xs text-[var(--disabled)] uppercase mb-2 tracking-wider">Status Framework</span>
+              <span className="block font-mono text-xs text-[var(--disabled)] uppercase mb-2 tracking-wider">Status</span>
               <div className="flex flex-wrap gap-1.5">
                 {statuses.map((status) => (
                   <button
@@ -137,7 +137,7 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
             </div>
 
             <div>
-              <span className="block font-mono text-xs text-[var(--disabled)] uppercase mb-2 tracking-wider">Stack Scope</span>
+              <span className="block font-mono text-xs text-[var(--disabled)] uppercase mb-2 tracking-wider">Technology</span>
               <div className="flex flex-wrap gap-1.5">
                 {technologies.map((tech) => (
                   <button
@@ -157,7 +157,7 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
             </div>
 
             <div>
-              <span className="block font-mono text-xs text-[var(--disabled)] uppercase mb-2 tracking-wider">Run-Level Difficulty</span>
+              <span className="block font-mono text-xs text-[var(--disabled)] uppercase mb-2 tracking-wider">Difficulty</span>
               <div className="flex flex-wrap gap-1.5">
                 {difficulties.map((diff) => (
                   <button
@@ -280,7 +280,6 @@ export default function ProjectExplorer({ projects = [] }: ProjectExplorerProps)
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[var(--radius-sm)] bg-[linear-gradient(135deg,var(--btn-primary-bg),var(--btn-primary-hover))] text-white ring-1 ring-inset ring-white/15 font-mono text-xs font-bold uppercase tracking-wider shadow-[var(--shadow-sm)] hover:brightness-110 transition-all"
               >
                 <span className="relative flex w-2 h-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-70 animate-ping" />
                   <span className="relative inline-flex w-2 h-2 rounded-full bg-green-300" />
                 </span>
                 Live demo

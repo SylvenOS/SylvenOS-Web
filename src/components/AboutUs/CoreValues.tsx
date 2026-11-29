@@ -1,17 +1,10 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function CoreValues() {
   // Cascading grid container animation configuration
-  const gridVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
 
   const cardVariants: Variants = { 
   hidden: { opacity: 0, y: 20 },
@@ -31,7 +24,7 @@ export default function CoreValues() {
     {
       title: "Learn",
       description: "Every project should teach something.",
-      tag: "01 // Growth",
+      tag: "Growth",
       color: "var(--info)",
       glow: "0 4px 24px rgba(56, 189, 248, 0.15)",
       icon: (
@@ -44,7 +37,7 @@ export default function CoreValues() {
     {
       title: "Build",
       description: "Real software creates real experience.",
-      tag: "02 // Execution",
+      tag: "Practice",
       color: "var(--accent)",
       glow: "var(--glow-primary)",
       icon: (
@@ -58,7 +51,7 @@ export default function CoreValues() {
     {
       title: "Educate",
       description: "Knowledge grows when it is shared.",
-      tag: "03 // Mentorship",
+      tag: "Mentorship",
       color: "var(--logo)",
       glow: "var(--glow-logo)",
       icon: (
@@ -72,7 +65,7 @@ export default function CoreValues() {
     {
       title: "Collaborate",
       description: "Great software is built together.",
-      tag: "04 // Synergy",
+      tag: "Teamwork",
       color: "var(--success)",
       glow: "0 4px 24px rgba(52, 211, 153, 0.15)",
       icon: (
@@ -87,7 +80,7 @@ export default function CoreValues() {
     {
       title: "Transparency",
       description: "Open discussions. Open decisions. Open code.",
-      tag: "05 // Integrity",
+      tag: "Honesty",
       color: "var(--warning)",
       glow: "0 4px 24px rgba(251, 191, 36, 0.15)",
       icon: (
@@ -100,7 +93,7 @@ export default function CoreValues() {
     {
       title: "Consistency",
       description: "Small contributions every day create lasting impact.",
-      tag: "06 // Velocity",
+      tag: "Habit",
       color: "var(--border)",
       glow: "0 4px 24px rgba(179, 207, 229, 0.15)",
       icon: (
@@ -112,7 +105,7 @@ export default function CoreValues() {
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="flip" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-x-clip text-[var(--text)]">
 
       {/* Soft Structural Radial Glows */}
       <div 
@@ -134,7 +127,7 @@ export default function CoreValues() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Operating Principles
+            Our principles
           </m.span>
           
           <m.h2
@@ -154,16 +147,14 @@ export default function CoreValues() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            The immutable foundation of our ecosystem. These pillars govern how we write code, handle collaboration, and sustain the community framework.
+            These shape how we write code, work together and look after the community.
           </m.p>
         </div>
 
         {/* Six-Card Layout Grid */}
-        <m.div
-          variants={gridVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
+        <SlideScenes
+          mode="flip"
+          label="Core values"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"
         >
           {values.map((item, idx) => (
@@ -205,7 +196,7 @@ export default function CoreValues() {
               <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--card-border)] to-transparent mt-8 group-hover:via-[var(--border)] transition-colors duration-[var(--transition-fast)]" />
             </m.div>
           ))}
-        </m.div>
+        </SlideScenes>
 
       </div>
     </section>

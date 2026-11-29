@@ -1,5 +1,6 @@
 "use client";
 
+import SlideScenes from "@/components/SlideScenes";
 import { m, Variants } from "motion/react";
 
 export default function EcosystemRoadmap() {
@@ -20,7 +21,7 @@ export default function EcosystemRoadmap() {
     },
     {
       phase: "Phase 3",
-      title: "Ecosystem Expansion",
+      title: "Expansion",
       status: "Upcoming",
       statusColor: "var(--primary)",
       milestones: ["Large-Scale Open Source Systems", "Global Technical Hackathons", "Direct Engineering Mentorship"],
@@ -30,17 +31,10 @@ export default function EcosystemRoadmap() {
       title: "Global Autonomy",
       status: "Future Vision",
       statusColor: "var(--disabled)",
-      milestones: ["Global Decentralized Community", "Partner Enterprise Organizations", "Sylven Education Platform"],
+      milestones: ["Worldwide Community", "Partner Enterprise Organizations", "Sylven Education Platform"],
     },
   ];
 
-  const containerVariants:Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
 
   const cardVariants:Variants = {
     hidden: { opacity: 0, y: 35 },
@@ -52,7 +46,7 @@ export default function EcosystemRoadmap() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)]">
+    <section data-fx="curtain" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28 text-[var(--text)]">
 
       {/* Header Framework */}
       <div className="relative z-10 max-w-7xl mx-auto mb-24">
@@ -60,19 +54,17 @@ export default function EcosystemRoadmap() {
           Long-term Strategy
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--heading)]">
-          Ecosystem Roadmap
+          Roadmap
         </h2>
         <p className="text-base md:text-lg text-[var(--subtitle)] mt-3 max-w-xl">
-          A transparent look at our development trajectory. We map our vision clearly so every contributor knows where we are headed.
+          Where the project is heading, so every contributor knows the plan.
         </p>
       </div>
 
       {/* 4-Column Linear Horizon Layout Grid */}
-      <m.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      <SlideScenes
+        mode="timeline"
+        label="Roadmap"
         className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
       >
         {/* Horizontal connecting track vector line for desktop viewports */}
@@ -137,14 +129,14 @@ export default function EcosystemRoadmap() {
 
             {/* Bottom Status Panel for Desktop Matrix Alignment */}
             <div className="mt-8 pt-4 border-t border-[var(--card-border)]/30 hidden lg:flex items-center justify-between text-xs font-mono">
-              <span className="text-[var(--disabled)] uppercase tracking-wider">Status Layer</span>
+              <span className="text-[var(--disabled)] uppercase tracking-wider">Status</span>
               <span className="font-semibold uppercase tracking-wider" style={{ color: item.statusColor }}>
                 {item.status}
               </span>
             </div>
           </m.div>
         ))}
-      </m.div>
+      </SlideScenes>
     </section>
   );
 }

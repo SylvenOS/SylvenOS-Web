@@ -37,7 +37,7 @@ export default function HeroSection() {
 });
 
   return (
-    <section className="relative min-h-[90vh] lg:min-h-screen px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-14 md:py-24 overflow-hidden  text-[var(--text)] flex items-center">
+    <section data-hero="curtain" className="relative min-h-[90vh] lg:min-h-screen px-6 md:px-[max(8%,calc((100%-80rem)/2))] pt-28 pb-14 md:py-24 overflow-hidden  text-[var(--text)] flex items-center">
 
       {/* Radial Gradient Backdrops for Depth */}
       <div 
@@ -62,8 +62,8 @@ export default function HeroSection() {
             animate="visible"
             className="self-start text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6 flex items-center gap-2 shadow-[var(--shadow-sm)]"
           >
-            <span className="w-2 h-2 rounded-full bg-[var(--logo)] animate-pulse" />
-            Initialize Sylven Ecosystem
+            <span className="w-2 h-2 rounded-full bg-[var(--logo)] " />
+            About us
           </m.span>
 
           {/* Core Branding Heading */}
@@ -188,7 +188,7 @@ export default function HeroSection() {
               ].map((node, index) => (
                 <m.g key={index} whileHover={{ scale: 1.2 }}>
                   <circle cx={node.cx} cy={node.cy} r="4" fill={node.color} />
-                  <circle cx={node.cx} cy={node.cy} r="8" stroke={node.color} strokeWidth="1" fill="none" className="animate-ping opacity-40" style={{ animationDuration: `${2 + index}s` }} />
+                  <circle cx={node.cx} cy={node.cy} r="8" stroke={node.color} strokeWidth="1" fill="none" className="opacity-40" style={{ animationDuration: `${2 + index}s` }} />
                 </m.g>
               ))}
             </svg>
@@ -196,8 +196,8 @@ export default function HeroSection() {
             {/* Inner Floating Hologram Label Overlay */}
             <div className="absolute bottom-4 left-4 right-4 bg-[var(--glass)] border border-[var(--card-border)] rounded-[var(--radius-sm)] p-3 backdrop-blur-md flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="text-xs font-mono text-[var(--muted)] uppercase tracking-wider">Active Workspace</span>
-                <span className="text-xs font-bold text-[var(--heading)]">sylven-core-mesh</span>
+                <span className="text-xs font-mono text-[var(--muted)] uppercase tracking-wider">Our workspace</span>
+                <span className="text-xs font-bold text-[var(--heading)]">sylvenos</span>
               </div>
               <div className="flex -space-x-2">
                 <div className="w-5 h-5 rounded-full bg-[var(--primary)] border border-[var(--surface)]" />

@@ -24,7 +24,7 @@ export default function OurVision() {
   };
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
+    <section data-fx="iris" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] py-16 md:py-28  overflow-hidden text-[var(--text)]">
       
       {/* Deep North Star Glow Ring Layer */}
       <div 
@@ -77,7 +77,7 @@ export default function OurVision() {
                 <circle cx="75" cy="50" r="3" fill="var(--border)" />
 
                 {/* The Apex Destination Node (The Vision Cap) */}
-                <g className="animate-pulse">
+                <g className="">
                   <circle cx="50" cy="25" r="6" fill="var(--logo)" style={{ filter: "drop-shadow(var(--glow-logo))" }} />
                   <circle cx="50" cy="25" r="14" stroke="var(--logo)" strokeWidth="0.75" fill="none" />
                 </g>
@@ -85,7 +85,7 @@ export default function OurVision() {
 
               {/* Realtime Floating Coordinates Anchor */}
               <div className="absolute top-3 left-3 font-mono text-xs text-[var(--disabled)] tracking-widest">
-                SYS_SCALE // 0.26
+                Since 2026
               </div>
             </m.div>
           </div>
@@ -97,7 +97,7 @@ export default function OurVision() {
               variants={itemVariants}
               className="self-start text-xs font-mono font-bold tracking-widest text-[var(--success)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full mb-6 shadow-[var(--shadow-sm)]"
             >
-              The Horizon
+              Looking ahead
             </m.span>
 
             <m.h2
@@ -112,8 +112,8 @@ export default function OurVision() {
               className="text-xl md:text-3xl font-bold tracking-tight text-[var(--heading)] leading-tight mb-8"
             >
               To become one of the world&apos;s most respected open-source communities focused on{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--info)] to-[var(--primary)]">collaborative learning</span>,{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--logo)]">practical engineering</span>, and{" "}
+              <span className="text-[var(--accent)]">collaborative learning</span>,{" "}
+              <span className="text-[var(--accent)]">practical engineering</span>, and{" "}
               <span className="text-[var(--success)]">accessible education</span>.
             </m.p>
 
@@ -126,8 +126,8 @@ export default function OurVision() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                 </svg>
                 <div>
-                  <h4 className="text-sm font-bold text-[var(--heading)] mb-1">Global Respected Footprint</h4>
-                  <p className="text-xs text-[var(--subtitle)] leading-relaxed">Setting elite benchmarks for clear architectural standards and documentation in open source.</p>
+                  <h4 className="text-sm font-bold text-[var(--heading)] mb-1">Respected worldwide</h4>
+                  <p className="text-xs text-[var(--subtitle)] leading-relaxed">Known for clear code standards and good documentation.</p>
                 </div>
               </m.div>
 
@@ -136,8 +136,8 @@ export default function OurVision() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 <div>
-                  <h4 className="text-sm font-bold text-[var(--heading)] mb-1">Inclusive Infrastructure</h4>
-                  <p className="text-xs text-[var(--subtitle)] leading-relaxed">Ensuring any developer, anywhere, has a direct path from writing basic scripts to leading complex software releases.</p>
+                  <h4 className="text-sm font-bold text-[var(--heading)] mb-1">Open to anyone</h4>
+                  <p className="text-xs text-[var(--subtitle)] leading-relaxed">Any developer, anywhere, can go from first script to leading a release.</p>
                 </div>
               </m.div>
             </div>

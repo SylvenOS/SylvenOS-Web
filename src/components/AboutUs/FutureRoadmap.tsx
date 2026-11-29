@@ -22,12 +22,12 @@ export default function FutureRoadmap() {
       title: "Foundation",
       status: "COMPLETED",
       statusColor: "var(--success)",
-      tag: "SYS_INIT // 01",
+      tag: "Step 1",
       items: [
-        { name: "Website", desc: "Launch the primary landing platform and layout architecture." },
-        { name: "GitHub Organization", desc: "Establish secure source-control protocols, access teams, and template repos." },
-        { name: "Initial Contributors", desc: "Assemble the foundational group of core maintainers and system engineers." },
-        { name: "First Projects", desc: "Deploy initial utility repositories and package frameworks into public view." }
+        { name: "Website", desc: "Launch the website." },
+        { name: "GitHub Organization", desc: "Set up the organization, teams and template repositories." },
+        { name: "Initial Contributors", desc: "Bring together the first maintainers." },
+        { name: "First Projects", desc: "Publish the first public repositories." }
       ],
     },
     {
@@ -35,12 +35,12 @@ export default function FutureRoadmap() {
       title: "Growth",
       status: "ACTIVE",
       statusColor: "var(--info)",
-      tag: "SCALE_UP // 02",
+      tag: "Step 2",
       items: [
-        { name: "Documentation", desc: "Standardize extensive code wikis, setup guides, and structural architectural schemas." },
-        { name: "Community Onboarding", desc: "Deploy systematic contributor pipelines to remove zero-context friction." },
-        { name: "Mentorship", desc: "Form inner peer-review circles matching veteran leads directly with incoming builders." },
-        { name: "Events", desc: "Initialize regular technical community syncs, live code audits, and core review roundtables." }
+        { name: "Documentation", desc: "Write setup guides and explain how each project is built." },
+        { name: "Community Onboarding", desc: "Make it easy for newcomers to get started." },
+        { name: "Mentorship", desc: "Pair experienced reviewers with new contributors." },
+        { name: "Events", desc: "Hold regular community calls and code reviews." }
       ],
     },
     {
@@ -48,31 +48,31 @@ export default function FutureRoadmap() {
       title: "Expansion",
       status: "UPCOMING",
       statusColor: "var(--accent)",
-      tag: "DIST_NODE // 03",
+      tag: "Step 3",
       items: [
-        { name: "Large-scale Projects", desc: "Architect decentralized applications, intensive backend services, and modular cross-framework dependencies." },
-        { name: "Global Contributors", desc: "Scale the geographic baseline to open round-the-clock structural engineering reviews." },
-        { name: "Hackathons", desc: "Launch targeted sprint challenges to incentivize high-velocity open source building." },
-        { name: "Partnerships", desc: "Coordinate dependencies with secondary ecosystem groups and production environments." }
+        { name: "Large-scale Projects", desc: "Build bigger applications and backend services." },
+        { name: "Global Contributors", desc: "Grow worldwide so reviews happen across time zones." },
+        { name: "Hackathons", desc: "Run focused open-source build events." },
+        { name: "Partnerships", desc: "Work with other communities and organizations." }
       ],
     },
     {
       phase: "Phase 4",
       title: "Vision",
-      status: "LONG_TERM",
+      status: "LATER",
       statusColor: "var(--logo)",
-      tag: "EX_HORIZON // 04",
+      tag: "Step 4",
       items: [
         { name: "Learning Platform", desc: "Deploy an absolute interactive training sandbox powered entirely by open tooling frameworks." },
-        { name: "Open-Source Accelerator", desc: "Establish an incubation track designed to fund and push student tools into independent products." },
-        { name: "Scholarships", desc: "Provide direct financial resources to sustained engineering contributors to enable focused development." },
-        { name: "Developer Ecosystem", desc: "Mature the complete Sylven architecture into a globally recognized benchmark for open code excellence." }
+        { name: "Open-Source Accelerator", desc: "Help student projects grow into products of their own." },
+        { name: "Scholarships", desc: "Offer funding to long-term contributors." },
+        { name: "Developer Community", desc: "Make Sylven OS a well-known home for good open-source work." }
       ],
     },
   ];
 
   return (
-    <section className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] overflow-hidden py-16 md:py-28 text-[var(--text)]">
+    <section data-fx="cascade" className="relative px-6 md:px-[max(8%,calc((100%-80rem)/2))] overflow-hidden py-16 md:py-28 text-[var(--text)]">
       
       {/* Ambient Depth Glow Overlay */}
       <div 
@@ -90,7 +90,7 @@ export default function FutureRoadmap() {
             viewport={{ once: true }}
             className="text-xs font-mono font-bold tracking-widest text-[var(--accent)] uppercase px-3 py-1 bg-[var(--glass)] border border-[var(--card-border)] rounded-full inline-block mb-4"
           >
-            Strategic Track
+            Roadmap
           </m.span>
           
           <m.h2
@@ -110,7 +110,7 @@ export default function FutureRoadmap() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] leading-relaxed"
           >
-            We don’t believe in idle development. Sylven OS operates with a hyper-focused trajectory, moving systematically from foundational architecture to a globally distributed engineering ecosystem.
+            Here is what we have done and what we plan to do next.
           </m.p>
         </div>
 
