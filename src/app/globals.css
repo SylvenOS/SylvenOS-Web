@@ -530,3 +530,14 @@ body::before {
   overflow-x: visible;
 }
 
+
+/* The bright "400" shades are meant for the dark theme; on white they are unreadable.
+   Light theme uses the matching dark shade (all at least 4.5:1). */
+:root.light .text-green-400:not(.bg-zinc-950 *) { color: #047857; }
+:root.light .text-amber-400 { color: #92400e; }
+:root.light .text-blue-400 { color: #1d4ed8; }
+:root.light .text-purple-400 { color: #7e22ce; }
+:root.light .text-cyan-400 { color: #0e7490; }
+:root.light .text-red-400 { color: #b91c1c; }
+:root.light .text-zinc-400:not(.bg-zinc-950 *) { color: #52525b; }
+:root.light .text-neutral-400 { color: #525252; }

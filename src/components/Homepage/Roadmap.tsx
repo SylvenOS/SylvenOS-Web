@@ -21,7 +21,7 @@ export default function EcosystemRoadmap() {
     },
     {
       phase: "Phase 3",
-      title: "Ecosystem Expansion",
+      title: "Expansion",
       status: "Upcoming",
       statusColor: "var(--primary)",
       milestones: ["Large-Scale Open Source Systems", "Global Technical Hackathons", "Direct Engineering Mentorship"],
@@ -31,7 +31,7 @@ export default function EcosystemRoadmap() {
       title: "Global Autonomy",
       status: "Future Vision",
       statusColor: "var(--disabled)",
-      milestones: ["Global Decentralized Community", "Partner Enterprise Organizations", "Sylven Education Platform"],
+      milestones: ["Worldwide Community", "Partner Enterprise Organizations", "Sylven Education Platform"],
     },
   ];
 
@@ -54,7 +54,7 @@ export default function EcosystemRoadmap() {
           Long-term Strategy
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--heading)]">
-          Ecosystem Roadmap
+          Roadmap
         </h2>
         <p className="text-base md:text-lg text-[var(--subtitle)] mt-3 max-w-xl">
           Where the project is heading, so every contributor knows the plan.

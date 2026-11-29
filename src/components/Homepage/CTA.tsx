@@ -59,7 +59,7 @@ export default function FinalCTA() {
           viewport={{ once: true }}
           className="relative z-10 text-4xl md:text-6xl font-bold tracking-tight text-[var(--heading)] max-w-3xl leading-[1.1] mb-6"
         >
-          Ready to Build Something Meaningful?
+          Ready to Build With Us?
         </m.h2>
 
         {/* Supporting Narrative Paragraph */}

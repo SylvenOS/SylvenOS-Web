@@ -91,7 +91,7 @@ export default function WhoWeAre() {
                 color: "var(--logo)"
               },
               {
-                title: "Ecosystem Mentorship",
+                title: "Mentorship",
                 desc: "Experienced and new engineers work side by side.",
                 color: "var(--accent)"
               }

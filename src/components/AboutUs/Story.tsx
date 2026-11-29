@@ -72,7 +72,7 @@ export default function OurStory() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-lg text-[var(--subtitle)] font-normal leading-relaxed"
           >
-            Sylven OS was never created to become another GitHub organization or coding community. It was created to build an ecosystem where developers don&apos;t just consume knowledge—they create it, share it, and help others grow through real-world collaboration.
+            Sylven OS was never created to become another GitHub organization or coding community. It was created to build a place where developers don&apos;t just consume knowledge—they create it, share it, and help others grow through real-world collaboration.
           </m.p>
         </div>
 
@@ -171,7 +171,7 @@ export default function OurStory() {
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--info)] via-[var(--primary)] to-[var(--logo)] opacity-70" />
           
           <p className="text-base md:text-xl font-bold text-[var(--heading)] tracking-wide leading-relaxed max-w-3xl mx-auto">
-            Sylven OS exists to create a self-sustaining ecosystem where developers continuously{" "}
+            Sylven OS exists to be a community where developers keep{" "}
             <span className="text-[var(--info)] font-bold">Learn</span>,{" "}
             <span className="text-[var(--accent)] font-bold">Build</span>, and{" "}
             <span className="text-[var(--success)] font-bold">Educate</span>

@@ -74,7 +74,7 @@ export default function CommunityOverview({ stats }: CommunityOverviewProps) {
       tag: "02",
     },
     {
-      label: "Ecosystem Followers",
+      label: "Followers",
       value: followersCount > 0 ? followersCount.toString() : "Growing Base",
       subtext: "People following the organization on GitHub.",
       color: "var(--logo)",

@@ -69,7 +69,7 @@ export default function OurMission() {
                 variants={textVariants}
                 className="text-lg md:text-2xl text-[var(--body)] font-medium leading-relaxed tracking-wide text-[var(--heading)]"
               >
-                To create an open-source ecosystem where developers from every background can learn through building meaningful software, collaborate with others, and freely share knowledge with the community.
+                To create an open-source community where developers from every background can learn through building meaningful software, collaborate with others, and freely share knowledge with the community.
               </m.p>
             </div>
 

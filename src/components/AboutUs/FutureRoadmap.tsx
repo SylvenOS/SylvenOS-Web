@@ -66,7 +66,7 @@ export default function FutureRoadmap() {
         { name: "Learning Platform", desc: "Deploy an absolute interactive training sandbox powered entirely by open tooling frameworks." },
         { name: "Open-Source Accelerator", desc: "Help student projects grow into products of their own." },
         { name: "Scholarships", desc: "Offer funding to long-term contributors." },
-        { name: "Developer Ecosystem", desc: "Make Sylven OS a well-known home for good open-source work." }
+        { name: "Developer Community", desc: "Make Sylven OS a well-known home for good open-source work." }
       ],
     },
   ];

@@ -82,13 +82,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Column 2: Ecosystem Links */}
-        {/* Replace the Ecosystem, Resources, and Organization lists with this layout structure */}
+        {/* Column 2: Explore Links */}
+        {/* Replace the Explore, Resources, and Organization lists with this layout structure */}
 
-        {/* Example for Ecosystem Links */}
+        {/* Example for Explore Links */}
         <div className="flex flex-col gap-4">
           <h4 className="text-xs font-bold tracking-widest text-[var(--text)] uppercase opacity-70">
-            Ecosystem
+            Explore
           </h4>
           <ul className="flex flex-col text-sm list-none p-0 m-0">
             {[

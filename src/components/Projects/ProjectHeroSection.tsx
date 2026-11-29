@@ -224,25 +224,6 @@ export default function HeroSection() {
                   </m.div>
                 ))}
 
-                {/* Simulated Clean Figma-Style Live Collaborator Cursor */}
-                <m.div 
-                  initial={{ x: 200, y: 90 }}
-                  animate={{ 
-                    x: [200, 300, 160, 330, 200], 
-                    y: [90, 150, 250, 330, 90] 
-                  }}
-                  transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute pointer-events-none flex flex-col gap-1 items-start"
-                >
-                  {/* Modern Precision Arrow Cursor Vector */}
-                  <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0V13L4 9.5L8.5 14L10.5 12L6 7.5L11 6.5L0 0Z" fill="var(--primary)" />
-                  </svg>
-                  {/* Clean Operator Pill Name */}
-                  <div className="bg-[var(--primary)] text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap">
-                    open source
-                  </div>
-                </m.div>
               </div>
             </m.div>
             

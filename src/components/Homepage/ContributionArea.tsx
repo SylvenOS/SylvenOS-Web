@@ -147,7 +147,7 @@ export default function ContributionAreas() {
           Non-Code Friendly Welcome
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--heading)] max-w-3xl mx-auto leading-tight">
-          Find Your Fit in Our Ecosystem
+          Find Your Fit
         </h2>
         <p className="text-base md:text-lg text-[var(--subtitle)] mt-4 max-w-xl mx-auto">
           You can contribute in many ways besides code. Pick what matches your skills.

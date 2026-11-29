@@ -12,7 +12,7 @@ export default function HowItWorks() {
     },
     {
       title: "Choose Project",
-      description: "Explore the Sylven OS ecosystem to find an active repository that matches your skills.",
+      description: "Browse our projects to find an active repository that matches your skills.",
       tag: "02",
       color: "var(--accent)",
     },

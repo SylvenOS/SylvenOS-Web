@@ -38,7 +38,7 @@ export default function Pillars() {
       {/* Global Section Header */}
       <div className="relative z-10 max-w-3xl mx-auto text-center mb-20">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--heading)]">
-          The Pillars of Sylven OS
+          What we stand for
         </h2>
         <div className="w-12 h-[2px] bg-[var(--primary)] mx-auto mt-4 rounded-full opacity-60" />
       </div>
@@ -124,7 +124,7 @@ export default function Pillars() {
             {/* Top Row: Icon & Label */}
             <div className="flex items-center justify-between mb-6">
               <span className="text-xs font-mono tracking-widest text-[var(--info)] uppercase font-semibold bg-[var(--glass)] px-2.5 py-1 rounded-[var(--radius-sm)] border border-[var(--card-border)]">
-                Our North Star
+                Where we are headed
               </span>
               <div className="w-10 h-10 rounded-[var(--radius-sm)] bg-[var(--glass)] border border-[var(--card-border)] flex items-center justify-center text-[var(--info)] group-hover:bg-[var(--glass)] transition-colors duration-[var(--transition-fast)]">
                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -153,7 +153,7 @@ export default function Pillars() {
             {/* Bullet Points */}
             <ul className="space-y-3 mb-10">
               {[
-                "A global decentralized community of builders",
+                "A worldwide community of builders",
                 "Open engineering knowledge accessible to everyone",
                 "Tools that last and are genuinely useful",
               ].map((text, index) => (
